@@ -195,32 +195,49 @@ check_signal <- function(signal, genome) {
 
 signal_colors <- c("0,110,50", "190,90,0", "90,60,160", "0,120,140")
 
-# One small track per file, with the signal of the region written in the link.
+# The region and what is around it, for zooming out 10 times in UCSC.
+wide_region <- function(region) {
+    pad <- ceiling((region$end - region$start) * 4.5)
+    data.frame(chr = region$chr, start = pmax(1, region$start - pad),
+        end = region$end + pad)
+}
+
+# Two small tracks per file, with the signal written in the link: the region, and
+# a coarser one for zooming out. UCSC does not take two resolutions in one track.
 signal_tracks <- function(signal, region, bins) {
     bws <- lapply(signal$path, open_bigwig)
     on.exit(for (bw in bws) close(bw$con))
     num <- function(v) format(v, scientific = FALSE, trim = TRUE)
+    wide <- wide_region(region)
+    curve <- function(k, region, suffix, height) {
+        size <- bws[[k]]$chroms$size[match(
+            bigwig_chrom(bws[[k]], region$chr), bws[[k]]$chroms$id)]
+        # Whole steps, as UCSC wants, within the chromosome.
+        end <- min(region$end, size)
+        step <- max(1, ceiling((end - region$start + 1) / bins))
+        n <- floor((end - region$start + 1) / step)
+        if (n < 1) return(NULL)
+        x <- bigwig_max(bws[[k]], region$chr, region$start,
+            region$start + n * step - 1, n)
+        x[is.na(x)] <- 0
+        color <- signal_colors[(k - 1) %% length(signal_colors) + 1]
+        name <- paste0(signal$name[k], suffix)
+        c(paste0("track type=wiggle_0 name=\"", name, "\" description=\"",
+            name, " (maximum per ", num(step), " bp)\" visibility=full ",
+            "autoScale=on maxHeightPixels=", height, " color=", color),
+            paste0("fixedStep chrom=", ucsc_chrom(region$chr), " start=",
+                num(region$start), " step=", num(step), " span=", num(step)),
+            formatC(x, digits = 3, format = "fg", width = 1))
+    }
     vapply(seq_len(nrow(region)), function(i) {
-        chr <- region$chr[i]
-        # Whole steps, as UCSC wants.
-        step <- max(1, ceiling((region$end[i] - region$start[i] + 1) / bins))
-        n <- ceiling((region$end[i] - region$start[i] + 1) / step)
         # No flat track for a chromosome that the file does not hold.
-        has <- vapply(bws, function(bw) !is.na(bigwig_chrom(bw, chr)), NA)
-        text <- vapply(which(has), function(k) {
-            x <- bigwig_max(bws[[k]], chr, region$start[i],
-                region$start[i] + n * step - 1, n)
-            x[is.na(x)] <- 0
-            color <- signal_colors[(k - 1) %% length(signal_colors) + 1]
-            paste(c(paste0("track type=wiggle_0 name=\"", signal$name[k],
-                "\" description=\"", signal$name[k], " (maximum per ",
-                num(step), " bp)\" visibility=full autoScale=on color=", color),
-                paste0("fixedStep chrom=", ucsc_chrom(chr), " start=",
-                    num(region$start[i]), " step=", num(step), " span=",
-                    num(step)),
-                formatC(x, digits = 3, format = "fg", width = 1)),
-                collapse = "\n")
-        }, "")
-        paste(text, collapse = "\n")
+        has <- vapply(bws, function(bw) {
+            !is.na(bigwig_chrom(bw, region$chr[i]))
+        }, NA)
+        text <- lapply(which(has), function(k) {
+            c(curve(k, region[i, ], "", "100:80:16"),
+                curve(k, wide[i, ], " - zoom out", "100:40:16"))
+        })
+        paste(unlist(text), collapse = "\n")
     }, "")
 }

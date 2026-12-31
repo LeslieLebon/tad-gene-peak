@@ -181,6 +181,13 @@ test_that("bigWig files are read, checked and shown on request", {
         TADGenePeak:::check_signal(f, "hg38"), region, 6)
     expect_match(tracks[1], "\n7.5\n", fixed = TRUE)
     expect_equal(tracks[2], "")
+    # A second curve reaches beyond the region, for zooming out.
+    region <- data.frame(chr = "chr1", start = 1001, end = 1200)
+    wide <- TADGenePeak:::wide_region(region)
+    expect_true(wide$start < 200 && wide$end > 2000)
+    tracks <- TADGenePeak:::signal_tracks(
+        TADGenePeak:::check_signal(f, "hg38"), region, 6)
+    expect_match(tracks, "- zoom out", fixed = TRUE)
     expect_error(TADGenePeak:::check_signal(f, "hg19"), "but on hg38")
     link <- function(...) {
         res <- run("dar.csv", genome = "hg38", ...)

@@ -173,9 +173,9 @@ summarise_tads <- function(tads, tad_id, genes, gene_hits, peak_hits, status) {
 #'   keep their names.
 #' @param signal Your bigWig files, for example
 #'   `c("p53 ChIP" = "p53.bw", "Input" = "input.bw")`. A local file is not sent:
-#'   with `showMine`, only its signal in the region is written in the link, at a
-#'   low resolution. A web address (`https://...`) is given to UCSC, which reads
-#'   the file at full resolution.
+#'   with `showMine`, only its signal in the region, and a coarser one around it,
+#'   is written in the link. A web address (`https://...`) is given to UCSC, which
+#'   reads the file at full resolution. See the vignette.
 #' @return A list with `links` (one row per TAD-gene-peak trio), `tads` (one row
 #'   per TAD), `stats` (if `deg` is given, see [testTADs()]), `genome` and
 #'   `ucscTracks` (the public tracks to display in UCSC). With CTCF peaks, `tads`

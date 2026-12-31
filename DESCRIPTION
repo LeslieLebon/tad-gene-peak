@@ -17,7 +17,8 @@ Encoding: UTF-8
 Depends: R (>= 4.3.0), GenomicRanges
 Imports: GenomeInfoDb, IRanges, jsonlite, S4Vectors, stats,
     tools, utils
-Suggests: optparse, testthat (>= 3.0.0)
+Suggests: knitr, optparse, rmarkdown, testthat (>= 3.0.0)
+VignetteBuilder: knitr
 biocViews: Software, HiC, ChIPSeq, ATACSeq, GeneRegulation, FunctionalGenomics,
     Epigenetics
 URL: https://github.com/LeslieLebon/tad-gene-peak

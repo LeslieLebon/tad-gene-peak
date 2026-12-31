@@ -116,6 +116,12 @@ own_tracks <- function(own, region, names = track_names(NULL), maxGenes = 20L,
     signal <- if (!is.null(own$signal)) {
         signal_tracks(own$signal, region, min(150L, bins %/% nrow(own$signal)))
     }
+    view <- region
+    region <- wide_region(region)
+    # Those of the region first, then the closest ones.
+    away <- function(x, i) {
+        pmax(0, view$start[i] - x$end, x$start - view$end[i])
+    }
     chrom <- ucsc_chrom
     num <- function(v) format(v, scientific = FALSE, trim = TRUE)
     hits <- function(x) {
@@ -135,7 +141,8 @@ own_tracks <- function(own, region, names = track_names(NULL), maxGenes = 20L,
         text <- character()
         all <- in_genes[[i]]
         if (length(all)) {
-            x <- own$genes[utils::head(all, maxGenes), ]
+            x <- own$genes[utils::head(
+                all[order(away(own$genes[all, ], i))], maxGenes), ]
             text <- c(paste0("track name=\"", names[["deg"]],
                 "\" description=\"", names[["deg"]],
                 " (differential genes: up red, down blue)", count(nrow(x), length(all)),
@@ -146,8 +153,9 @@ own_tracks <- function(own, region, names = track_names(NULL), maxGenes = 20L,
         }
         all <- in_peaks[[i]]
         if (length(all)) {
-            best <- if (is.null(own$peaks$score)) all else
-                all[order(-own$peaks$score[all])]
+            far <- away(own$peaks[all, ], i)
+            best <- all[if (is.null(own$peaks$score)) order(far) else
+                order(far > 0, -own$peaks$score[all])]
             x <- own$peaks[sort(utils::head(best, maxPeaks)), ]
             text <- c(text, paste0("track name=\"", names[["peaks"]],
                 "\" description=\"", names[["peaks"]], count(nrow(x), length(all)),
