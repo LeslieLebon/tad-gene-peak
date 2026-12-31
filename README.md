@@ -82,7 +82,7 @@ BED files are read as 0-based, tables with a header as 1-based. All files must u
 - `*_boundaries.tsv`: share of TAD boundaries with a CTCF peak within 20 kb, and the same share after moving the boundaries by 100 to 300 kb.
 - `*_report.html`: clickable UCSC links.
 
-**Privacy:** nothing you load is sent anywhere. A UCSC link holds only public data and the coordinates of the row you click (its TAD, or its peak and gene), which UCSC receives when you open it. Your other peaks and TADs are not in the links, unless you ask for it: with `showMine = TRUE` (`--show-mine yes`), your peaks and the differential genes of the region (up in red, down in blue) are displayed too, so UCSC receives them. Opening a link hides the other UCSC tracks of your current session.
+**Privacy:** nothing you load is sent anywhere. A UCSC link holds only public data and the coordinates of the row you click (its TAD, or its peak and gene), which UCSC receives when you open it. Your other peaks and TADs are not in the links, unless you ask for it: with `showMine = TRUE` (`--show-mine yes`), your peaks and the differential genes of the region (up in red, down in blue) are displayed too, so UCSC receives them. Name your tracks with `trackNames = c(peaks = "p53 ChIP", deg = "KO vs WT", tads = "My Hi-C")` (`--peaks-name`, `--deg-name`, `--tads-name`). Opening a link hides the other UCSC tracks of your current session.
 
 ## How it works
 

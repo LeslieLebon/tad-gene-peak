@@ -118,3 +118,16 @@ test_that("own peaks and DEGs are in the links only on request", {
     expect_match(lines[1], "80 of 200 shown")
     expect_equal(lines[2], "chr1 120999 121000")
 })
+
+test_that("the user can name their own tracks", {
+    res <- run("dar.csv", deg = ex("deg.csv"), genome = "hg38",
+        showMine = TRUE, trackNames = c(peaks = "p53 \"ChIP\"\n", tads = "Hi-C"))
+    f <- suppressMessages(writeResults(res, tempfile()))
+    html <- URLdecode(paste(readLines(grep("html", f, value = TRUE)),
+        collapse = "\n"))
+    expect_match(html, "track name=\"p53 ChIP\" description=\"p53 ChIP\"",
+        fixed = TRUE)
+    expect_match(html, "type=interact name=\"Hi-C\"", fixed = TRUE)
+    expect_match(html, "track name=\"DEG\"", fixed = TRUE)
+    expect_error(run("dar.csv", trackNames = c(peak = "x")), "trackNames")
+})

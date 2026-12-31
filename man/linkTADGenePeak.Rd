@@ -19,7 +19,8 @@ linkTADGenePeak(
   nPerm = 1000L,
   cell = NULL,
   ctcf = NULL,
-  showMine = NULL
+  showMine = NULL,
+  trackNames = NULL
 )
 }
 \arguments{
@@ -59,6 +60,10 @@ to be asked (in a script, where nobody can answer, \code{NULL} means yes).}
 \item{showMine}{Show your own peaks and the differential genes (up in red, down
 in blue) in the UCSC links? Opening a link then sends those of the region to
 UCSC. \code{TRUE}, \code{FALSE}, or \code{NULL} to be asked (in a script, \code{NULL} means no).}
+
+\item{trackNames}{Names of your own tracks in UCSC, for example
+\code{c(peaks = "p53 ChIP", deg = "KO vs WT", tads = "My Hi-C")}. Public tracks
+keep their names.}
 }
 \value{
 A list with \code{links} (one row per TAD-gene-peak trio), \code{tads} (one row

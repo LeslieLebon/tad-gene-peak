@@ -31,6 +31,9 @@ args <- parse_args(OptionParser(
         make_option("--gene-type", help = "Gene types to keep, comma-separated"),
         flag("--merge-tads", "Merge TADs that overlap by at least 10 bp"),
         flag("--peak-overlap", "Assign a peak to every TAD it overlaps"),
+        make_option("--peaks-name", help = "Name of your peak track in UCSC"),
+        make_option("--deg-name", help = "Name of your DEG track in UCSC"),
+        make_option("--tads-name", help = "Name of your TAD track in UCSC"),
         make_option("--permutations", type = "integer", default = 1000,
             help = "Number of permutations for the DEG test [%default]"),
         make_option("--seed", type = "integer", default = 1,
@@ -73,5 +76,7 @@ res <- linkTADGenePeak(args$tads, args$genes, args$peaks,
     },
     merge = args[["merge-tads"]], peakOverlap = args[["peak-overlap"]],
     nPerm = args$permutations, cell = args$cell, ctcf = choice("ctcf"),
-    showMine = choice("show-mine"))
+    showMine = choice("show-mine"), trackNames = unlist(list(
+        peaks = args[["peaks-name"]], deg = args[["deg-name"]],
+        tads = args[["tads-name"]])))
 writeResults(res, args$out)

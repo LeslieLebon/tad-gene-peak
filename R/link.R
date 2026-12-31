@@ -168,6 +168,9 @@ summarise_tads <- function(tads, tad_id, genes, gene_hits, peak_hits, status) {
 #' @param showMine Show your own peaks and the differential genes (up in red, down
 #'   in blue) in the UCSC links? Opening a link then sends those of the region to
 #'   UCSC. `TRUE`, `FALSE`, or `NULL` to be asked (in a script, `NULL` means no).
+#' @param trackNames Names of your own tracks in UCSC, for example
+#'   `c(peaks = "p53 ChIP", deg = "KO vs WT", tads = "My Hi-C")`. Public tracks
+#'   keep their names.
 #' @return A list with `links` (one row per TAD-gene-peak trio), `tads` (one row
 #'   per TAD), `stats` (if `deg` is given, see [testTADs()]), `genome` and
 #'   `ucscTracks` (the public tracks to display in UCSC). With CTCF peaks, `tads`
@@ -183,8 +186,10 @@ linkTADGenePeak <- function(tads, genes, peaks, genome = NULL, deg = NULL,
                             maxPadj = 0.05, minLFC = 0, maxDistance = Inf,
                             geneType = NULL, merge = FALSE,
                             peakOverlap = FALSE, nPerm = 1000L, cell = NULL,
-                            ctcf = NULL, showMine = NULL) {
+                            ctcf = NULL, showMine = NULL,
+                            trackNames = NULL) {
     if (!is.null(genome)) check_genome(genome)
+    trackNames <- track_names(trackNames)
     tads <- load_input(tads, genome, readRegions)
     if (is.character(genes) && !file.exists(genes) && is_public_id(genes)) {
         genes <- getPublicData(genes, check_genome(genome), geneType = geneType)
@@ -252,9 +257,27 @@ linkTADGenePeak <- function(tads, genes, peaks, genome = NULL, deg = NULL,
         }
     }
     res$own <- get_own(genome, genes, status, peaks, showMine)
+    res$trackNames <- trackNames
     res$publicTADs <- !is.null(metadata(tads)$id)
     res$ucscTracks <- Filter(Negate(is.null), tracks)
     res
+}
+
+# Default names of the user's tracks, replaced by those given.
+track_names <- function(x) {
+    names <- c(peaks = "My peaks", deg = "DEG", tads = "TADs")
+    if (is.null(x)) return(names)
+    if (is.null(names(x)) || !all(names(x) %in% names(names))) {
+        stop("`trackNames` takes the names peaks, deg and tads.", call. = FALSE)
+    }
+    # Quotes and line breaks would end the name in the UCSC track line.
+    x <- trimws(gsub("[\"'[:space:][:cntrl:]]+", " ", unlist(x)))
+    x <- x[!is.na(x) & nzchar(x)]
+    names[names(x)] <- x
+    if (anyDuplicated(names)) { # UCSC keeps one track per name
+        stop("Give different names to your tracks.", call. = FALSE)
+    }
+    names
 }
 
 # The user's peaks and differential genes, if they agree to show them in UCSC.

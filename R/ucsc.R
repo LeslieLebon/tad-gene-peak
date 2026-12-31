@@ -112,7 +112,8 @@ tad_arcs <- function(res, region, rows, max = 10L) {
 # Custom tracks with the user's differential genes (red: up, blue: down) and
 # peaks in each region. Web servers refuse links above about 8,000 characters, so
 # the best peaks are kept when there are too many.
-own_tracks <- function(own, region, maxGenes = 20L, maxPeaks = 80L) {
+own_tracks <- function(own, region, names = track_names(NULL), maxGenes = 20L,
+                       maxPeaks = 80L) {
     if (is.null(own)) return(NULL)
     chrom <- function(x) ifelse(grepl("^chr", x), x,
         paste0("chr", sub("^MT$", "M", x)))
@@ -135,8 +136,9 @@ own_tracks <- function(own, region, maxGenes = 20L, maxPeaks = 80L) {
         all <- in_genes[[i]]
         if (length(all)) {
             x <- own$genes[utils::head(all, maxGenes), ]
-            text <- c(paste0("track name=\"DEG\" description=\"Differential ",
-                "genes: up red, down blue", count(nrow(x), length(all)),
+            text <- c(paste0("track name=\"", names[["deg"]],
+                "\" description=\"", names[["deg"]],
+                " (differential genes: up red, down blue)", count(nrow(x), length(all)),
                 "\" visibility=pack itemRgb=On"),
                 paste(chrom(x$chr), num(x$start - 1), num(x$end),
                     gsub("\\s+", "_", x$name), 0, x$strand, num(x$start - 1),
@@ -147,8 +149,8 @@ own_tracks <- function(own, region, maxGenes = 20L, maxPeaks = 80L) {
             best <- if (is.null(own$peaks$score)) all else
                 all[order(-own$peaks$score[all])]
             x <- own$peaks[sort(utils::head(best, maxPeaks)), ]
-            text <- c(text, paste0("track name=\"My peaks\" description=\"My ",
-                "peaks", count(nrow(x), length(all)),
+            text <- c(text, paste0("track name=\"", names[["peaks"]],
+                "\" description=\"", names[["peaks"]], count(nrow(x), length(all)),
                 "\" visibility=dense color=0,110,50"),
                 paste(chrom(x$chr), num(x$start - 1), num(x$end)))
         }
@@ -238,7 +240,7 @@ report_html <- function(res, max_rows) {
         if (!nrow(shown)) return(c(paste0("<h2>", title, "</h2>"), note))
         url <- ucscLink(region(shown), res$genome, highlight(shown),
             res$ucscTracks, arcs(shown), arc_title,
-            own_tracks(res$own, region(shown)))
+            own_tracks(res$own, region(shown), names))
         c(paste0("<h2>", title, "</h2>"), note,
             html_table(shown[intersect(columns, names(shown))], url))
     }
@@ -255,6 +257,7 @@ report_html <- function(res, max_rows) {
     tad_region <- function(d) {
         data.frame(chr = d$chr, start = d$tad_start, end = d$tad_end)
     }
+    names <- if (is.null(res$trackNames)) track_names(NULL) else res$trackNames
     tad_view <- function(d) with_margin(d$chr, d$tad_start, d$tad_end)
     hidden <- if (!length(res$ucscTracks)) {
         "<p>No public track was selected: UCSC shows the genes and arcs only.</p>"
@@ -283,7 +286,8 @@ report_html <- function(res, max_rows) {
             c("tad_id", "n_genes", "n_peaks", "ctcf_at_start", "ctcf_at_end",
                 "deg_status", "up_genes", "down_genes", "genes"),
             tad_view, tad_region,
-            function(d) tad_arcs(res, tad_view(d), d), "TADs"),
+            function(d) tad_arcs(res, tad_view(d), d),
+            if (isTRUE(res$publicTADs)) "TADs" else names[["tads"]]),
         section("Gene-peak links", links,
             c("gene_name", "peak_id", "distance_to_tss", "gene_rank",
                 "gene_status", "tad_id"),
