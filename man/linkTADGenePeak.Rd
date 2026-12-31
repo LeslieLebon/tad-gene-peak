@@ -16,7 +16,9 @@ linkTADGenePeak(
   geneType = NULL,
   merge = FALSE,
   peakOverlap = FALSE,
-  nPerm = 1000L
+  nPerm = 1000L,
+  cell = NULL,
+  ctcf = NULL
 )
 }
 \arguments{
@@ -44,11 +46,21 @@ for public data and for UCSC links.}
 that holds its summit or centre?}
 
 \item{nPerm}{Number of permutations for the test of \code{\link[=testTADs]{testTADs()}}.}
+
+\item{cell}{Cell type, to find its CTCF peaks. By default, the cells of the
+public TADs or, failing that, of the public peaks.}
+
+\item{ctcf}{Show the ENCODE CTCF signal and peaks of the same cells in the
+UCSC links, and compare them with the TAD boundaries? The same treatment is
+used if ENCODE has it, otherwise untreated cells. \code{TRUE}, \code{FALSE}, or \code{NULL}
+to be asked (in a script, where nobody can answer, \code{NULL} means yes).}
 }
 \value{
 A list with \code{links} (one row per TAD-gene-peak trio), \code{tads} (one row
 per TAD), \code{stats} (if \code{deg} is given, see \code{\link[=testTADs]{testTADs()}}), \code{genome} and
-\code{ucscTracks} (the public tracks to display in UCSC).
+\code{ucscTracks} (the public tracks to display in UCSC). With CTCF peaks, \code{tads}
+tells if there is one within 20 kb of each boundary, \code{boundaries} compares
+this with moved boundaries, and \code{ctcf} names the CTCF dataset.
 }
 \description{
 A gene belongs to the TAD that holds its transcription start site (TSS). A

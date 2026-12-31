@@ -159,9 +159,17 @@ summarise_tads <- function(tads, tad_id, genes, gene_hits, peak_hits, status) {
 #' @param peakOverlap Assign a peak to every TAD it overlaps, instead of the TAD
 #'   that holds its summit or centre?
 #' @param nPerm Number of permutations for the test of [testTADs()].
+#' @param cell Cell type, to find its CTCF peaks. By default, the cells of the
+#'   public TADs or, failing that, of the public peaks.
+#' @param ctcf Show the ENCODE CTCF signal and peaks of the same cells in the
+#'   UCSC links, and compare them with the TAD boundaries? The same treatment is
+#'   used if ENCODE has it, otherwise untreated cells. `TRUE`, `FALSE`, or `NULL`
+#'   to be asked (in a script, where nobody can answer, `NULL` means yes).
 #' @return A list with `links` (one row per TAD-gene-peak trio), `tads` (one row
 #'   per TAD), `stats` (if `deg` is given, see [testTADs()]), `genome` and
-#'   `ucscTracks` (the public tracks to display in UCSC).
+#'   `ucscTracks` (the public tracks to display in UCSC). With CTCF peaks, `tads`
+#'   tells if there is one within 20 kb of each boundary, `boundaries` compares
+#'   this with moved boundaries, and `ctcf` names the CTCF dataset.
 #' @export
 #' @examples
 #' ex <- function(f) system.file("extdata", f, package = "TADGenePeak")
@@ -171,7 +179,8 @@ summarise_tads <- function(tads, tad_id, genes, gene_hits, peak_hits, status) {
 linkTADGenePeak <- function(tads, genes, peaks, genome = NULL, deg = NULL,
                             maxPadj = 0.05, minLFC = 0, maxDistance = Inf,
                             geneType = NULL, merge = FALSE,
-                            peakOverlap = FALSE, nPerm = 1000L) {
+                            peakOverlap = FALSE, nPerm = 1000L, cell = NULL,
+                            ctcf = NULL) {
     if (!is.null(genome)) check_genome(genome)
     tads <- load_input(tads, genome, readRegions)
     if (is.character(genes) && !file.exists(genes) && is_public_id(genes)) {
@@ -226,6 +235,20 @@ linkTADGenePeak <- function(tads, genes, peaks, genome = NULL, deg = NULL,
         res$stats <- test_status(summary, gene_hits, status, nPerm)
     }
     res$genome <- genome
+    if (!isFALSE(ctcf) && !is.null(genome)) {
+        found <- get_ctcf(genome, cell, tads, peaks, ctcf)
+        if (!is.null(found)) {
+            sites <- match_chr_style(found$peaks, tads)
+            for (side in c("start", "end")) {
+                res$tads[[paste0("ctcf_at_", side)]] <- near_ctcf(summary$chr,
+                    summary[[paste0("tad_", side)]], sites, 20000L)
+            }
+            res$boundaries <- test_boundaries(summary, sites)
+            res$ctcf <- found$about
+            tracks <- c(tracks[1:2], list(found$track), tracks[3])
+        }
+    }
+    res$publicTADs <- !is.null(metadata(tads)$id)
     res$ucscTracks <- Filter(Negate(is.null), tracks)
     res
 }

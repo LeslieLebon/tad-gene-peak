@@ -1,8 +1,8 @@
 #' Build UCSC Genome Browser links
 #'
 #' The link opens a region with the selected public tracks displayed. It holds
-#' only coordinates, highlighted regions and the names of public tracks: no user
-#' file is sent to UCSC. Opening a link hides the other tracks of the current
+#' only the coordinates given here (region, highlight, arcs) and the names of
+#' public tracks: no user file is sent to UCSC. Opening a link hides the other tracks of the current
 #' UCSC session.
 #'
 #' @param regions A `data.frame` with columns `chr`, `start` and `end`
@@ -12,11 +12,16 @@
 #'   highlight per row.
 #' @param tracks List of public tracks, as returned in the `ucscTracks` element
 #'   of [linkTADGenePeak()].
+#' @param arcs Optional list with one `data.frame` per region (columns `chr`,
+#'   `start`, `end` and `name`). Each row is drawn as an arc from `start` to
+#'   `end`.
+#' @param arcTitle Title of the arc track.
 #' @return A character vector of URLs.
 #' @export
 #' @examples
 #' ucscLink(data.frame(chr = "chr17", start = 7600000, end = 7800000), "hg38")
-ucscLink <- function(regions, genome, highlight = NULL, tracks = list()) {
+ucscLink <- function(regions, genome, highlight = NULL, tracks = list(),
+                     arcs = NULL, arcTitle = "TADs") {
     check_genome(genome)
     enc <- function(x) vapply(x, URLencode, "", reserved = TRUE,
         USE.NAMES = FALSE)
@@ -47,7 +52,7 @@ ucscLink <- function(regions, genome, highlight = NULL, tracks = list()) {
             span(highlight), "#fff3b0")))
     }
     custom <- unlist(lapply(tracks, `[[`, "custom"))
-    if (!length(custom)) {
+    if (!length(custom) && is.null(arcs)) {
         # "tads" also opens other TAD tracks that are on by default.
         return(paste0(url, if (length(sub)) "&tads_hideKids=1",
             "&hideTracks=1"))
@@ -57,8 +62,48 @@ ucscLink <- function(regions, genome, highlight = NULL, tracks = list()) {
     top <- unique(c("knownGene", unlist(lapply(tracks, function(x) {
         x$tracks[1]
     }))))
-    lines <- c("browser hide all", paste("browser pack", top), custom)
-    paste0(url, "&hgct_customText=", enc(paste(lines, collapse = "\n")))
+    head <- c("browser hide all", paste("browser pack", top))
+    text <- if (is.null(arcs)) {
+        paste(c(head, custom), collapse = "\n")
+    } else {
+        vapply(arcs, function(x) {
+            if (nrow(x)) x$chr <- chrom(x$chr)
+            paste(c(head, arc_track(x, arcTitle), custom), collapse = "\n")
+        }, "", USE.NAMES = FALSE)
+    }
+    paste0(url, "&hgct_customText=", enc(text))
+}
+
+# UCSC "interact" track (the equivalent of BEDPE), written inside the link.
+arc_track <- function(x, title) {
+    if (!nrow(x)) return(character())
+    num <- function(v) format(v, scientific = FALSE, trim = TRUE)
+    first <- pmin(x$start, x$end)
+    last <- pmax(x$start, x$end)
+    c(paste0("track type=interact name=\"", title, "\" description=\"", title,
+        "\" visibility=full interactUp=true maxHeightPixels=200:80:30"),
+        paste(x$chr, num(first - 1), num(last), gsub("\\s+", "_", x$name),
+            "0 1 . 200,60,0", x$chr, num(first - 1), num(first), ". .",
+            x$chr, num(last - 1), num(last), ". ."))
+}
+
+# TADs to draw in each region: the TAD of the row and, for public TADs, up to
+# `max` TADs of the region. A user's other TADs are never put in a link.
+tad_arcs <- function(res, region, rows, max = 10L) {
+    all <- res$tads
+    own <- match(rows$tad_id, all$tad_id)
+    found <- as.list(own)
+    if (isTRUE(res$publicTADs)) {
+        hits <- suppressWarnings(findOverlaps(
+            GRanges(region$chr, IRanges(region$start, region$end)),
+            GRanges(all$chr, IRanges(all$tad_start, all$tad_end))))
+        near <- split(subjectHits(hits), factor(queryHits(hits),
+            levels = seq_len(nrow(region))))
+        found <- Map(function(o, n) utils::head(unique(c(o, n)), max), own,
+            near)
+    }
+    lapply(found, function(i) data.frame(chr = all$chr[i],
+        start = all$tad_start[i], end = all$tad_end[i], name = all$tad_id[i]))
 }
 
 #' Write the results
@@ -80,7 +125,8 @@ ucscLink <- function(regions, genome, highlight = NULL, tracks = list()) {
 #' writeResults(res, file.path(tempdir(), "demo"))
 writeResults <- function(res, prefix, maxRows = 1000L) {
     files <- character()
-    for (part in intersect(c("links", "tads", "stats"), names(res))) {
+    for (part in intersect(c("links", "tads", "stats", "boundaries"),
+        names(res))) {
         file <- paste0(prefix, "_", part, ".tsv")
         write.table(res[[part]], file, sep = "\t", quote = FALSE,
             row.names = FALSE)
@@ -125,13 +171,23 @@ with_margin <- function(chr, start, end) {
     data.frame(chr = chr, start = pmax(1, start - pad), end = end + pad)
 }
 
+ctcf_note <- function(res) {
+    b <- res$boundaries
+    if (is.null(b)) return(NULL)
+    percent <- function(x) paste0(round(100 * x), "%")
+    paste0("<p><b>TAD boundaries and CTCF.</b> ", html_escape(res$ctcf), ". ",
+        percent(b$with_ctcf), " of the ", format(b$boundaries, big.mark = ","),
+        " boundaries have a CTCF peak within ", b$window / 1000, " kb, against ",
+        percent(b$with_ctcf_moved), " after moving them by 100 to 300 kb.</p>")
+}
+
 report_html <- function(res, max_rows) {
-    section <- function(title, df, columns, region, highlight) {
+    section <- function(title, df, columns, region, highlight, arcs, arc_title) {
         shown <- utils::head(df, max_rows)
         note <- paste0("<p>", nrow(shown), " of ", nrow(df), " rows shown.</p>")
         if (!nrow(shown)) return(c(paste0("<h2>", title, "</h2>"), note))
         url <- ucscLink(region(shown), res$genome, highlight(shown),
-            res$ucscTracks)
+            res$ucscTracks, arcs(shown), arc_title)
         c(paste0("<h2>", title, "</h2>"), note,
             html_table(shown[intersect(columns, names(shown))], url))
     }
@@ -148,8 +204,9 @@ report_html <- function(res, max_rows) {
     tad_region <- function(d) {
         data.frame(chr = d$chr, start = d$tad_start, end = d$tad_end)
     }
+    tad_view <- function(d) with_margin(d$chr, d$tad_start, d$tad_end)
     hidden <- if (!length(res$ucscTracks)) {
-        "<p>No public track was selected: UCSC shows the genes only.</p>"
+        "<p>No public track was selected: UCSC shows the genes and arcs only.</p>"
     }
     c("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">",
         "<title>TAD-gene-peak links</title><style>",
@@ -159,18 +216,25 @@ report_html <- function(res, max_rows) {
         "</style></head><body>",
         paste0("<h1>TAD-gene-peak links (", res$genome, ")</h1>"),
         "<p>Links open the UCSC Genome Browser. The TAD (first table) or the",
-        "peak (second table) is highlighted. Links hold coordinates and public",
-        "track names only.</p>", hidden,
+        "peak (second table) is highlighted. Arcs join the two ends of each",
+        "TAD (first table), or the peak and the gene (second table).</p>",
+        "<p>A link holds the coordinates of its row and public data only.</p>",
+        hidden, ctcf_note(res),
         section("TADs with genes and peaks", tads,
-            c("tad_id", "n_genes", "n_peaks", "deg_status", "up_genes",
-                "down_genes", "genes"),
-            function(d) with_margin(d$chr, d$tad_start, d$tad_end), tad_region),
+            c("tad_id", "n_genes", "n_peaks", "ctcf_at_start", "ctcf_at_end",
+                "deg_status", "up_genes", "down_genes", "genes"),
+            tad_view, tad_region,
+            function(d) tad_arcs(res, tad_view(d), d), "TADs"),
         section("Gene-peak links", links,
             c("gene_name", "peak_id", "distance_to_tss", "gene_rank",
                 "gene_status", "tad_id"),
             function(d) with_margin(d$chr, pmin(d$tss, d$peak_start),
                 pmax(d$tss, d$peak_end)),
             function(d) data.frame(chr = d$chr, start = d$peak_start,
-                end = d$peak_end)),
+                end = d$peak_end),
+            function(d) lapply(seq_len(nrow(d)), function(i) data.frame(
+                chr = d$chr[i], start = d$tss[i],
+                end = (d$peak_start[i] + d$peak_end[i]) %/% 2,
+                name = d$gene_name[i])), "Peak-gene link"),
         "</body></html>")
 }

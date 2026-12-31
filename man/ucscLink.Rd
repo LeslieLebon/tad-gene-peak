@@ -4,7 +4,14 @@
 \alias{ucscLink}
 \title{Build UCSC Genome Browser links}
 \usage{
-ucscLink(regions, genome, highlight = NULL, tracks = list())
+ucscLink(
+  regions,
+  genome,
+  highlight = NULL,
+  tracks = list(),
+  arcs = NULL,
+  arcTitle = "TADs"
+)
 }
 \arguments{
 \item{regions}{A \code{data.frame} with columns \code{chr}, \code{start} and \code{end}
@@ -17,14 +24,20 @@ highlight per row.}
 
 \item{tracks}{List of public tracks, as returned in the \code{ucscTracks} element
 of \code{\link[=linkTADGenePeak]{linkTADGenePeak()}}.}
+
+\item{arcs}{Optional list with one \code{data.frame} per region (columns \code{chr},
+\code{start}, \code{end} and \code{name}). Each row is drawn as an arc from \code{start} to
+\code{end}.}
+
+\item{arcTitle}{Title of the arc track.}
 }
 \value{
 A character vector of URLs.
 }
 \description{
 The link opens a region with the selected public tracks displayed. It holds
-only coordinates, highlighted regions and the names of public tracks: no user
-file is sent to UCSC. Opening a link hides the other tracks of the current
+only the coordinates given here (region, highlight, arcs) and the names of
+public tracks: no user file is sent to UCSC. Opening a link hides the other tracks of the current
 UCSC session.
 }
 \examples{

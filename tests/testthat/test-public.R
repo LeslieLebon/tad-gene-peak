@@ -46,3 +46,57 @@ test_that("the report escapes names and links every row", {
     n <- lengths(regmatches(html, gregexpr(">UCSC</a>", html)))
     expect_equal(n, 3 + nrow(res$links))
 })
+
+test_that("TADs and peak-gene links are drawn as arcs", {
+    r <- data.frame(chr = "1", start = 1, end = 2e6)
+    u <- ucscLink(r, "hg38", arcs = list(
+        data.frame(chr = "1", start = 1e6, end = 500001, name = "my TAD")))
+    text <- strsplit(URLdecode(sub(".*hgct_customText=", "", u)), "\n")[[1]]
+    expect_match(text[3], "type=interact")
+    expect_equal(text[4], paste("chr1 500000 1000000 my_TAD 0 1 . 200,60,0",
+        "chr1 500000 500001 . . chr1 999999 1000000 . ."))
+    res <- run("chip_peaks.bed", genome = "hg38")
+    rows <- res$tads
+    region <- data.frame(chr = rows$chr, start = 1, end = 1e9)
+    # A user's file: only the TAD of the row. Public TADs: the neighbours too.
+    expect_equal(vapply(TADGenePeak:::tad_arcs(res, region, rows), nrow, 1L),
+        rep(1L, nrow(rows)))
+    res$publicTADs <- TRUE
+    expect_true(max(vapply(TADGenePeak:::tad_arcs(res, region, rows), nrow,
+        1L)) > 1)
+})
+
+test_that("CTCF comes from the same cells, then the same condition", {
+    files <- data.frame(id = c("a", "b", "c", "d", "e"),
+        cell = c("MCF-7", "MCF-7", "IMR-90", "liver", "K562"),
+        class = c(rep("cell line", 3), "tissue", "cell line"),
+        condition = c("", "treated with estradiol", "", "male adult (32 years)",
+            "treated with IFN"),
+        output_type = "IDR thresholded peaks")
+    pick <- function(cell, condition = NULL) TADGenePeak:::pick_ctcf(
+        TADGenePeak:::match_cell(files, cell), condition)
+    expect_equal(pick("MCF7", "treated with estradiol")$id, "b")
+    expect_equal(pick("MCF7", "treated with X")$id, "a")
+    expect_match(pick("MCF7", "treated with X")$match, "reference")
+    expect_equal(pick("IMR90 fetal lung fibroblasts")$id, "c")
+    expect_equal(pick("liver")$id, "d")
+    expect_null(pick("K562"))
+    expect_null(pick("HeLa"))
+})
+
+test_that("boundaries are compared with moved boundaries", {
+    tads <- data.frame(chr = "chr1", tad_start = 1e6 * (1:20) + 1,
+        tad_end = 1e6 * (2:21))
+    ctcf <- GenomicRanges::GRanges("chr1", IRanges::IRanges(1e6 * (1:21), width = 200))
+    b <- TADGenePeak:::test_boundaries(tads, ctcf)
+    expect_equal(c(b$boundaries, b$with_ctcf, b$with_ctcf_moved), c(21, 1, 0))
+})
+
+test_that("the user can refuse the CTCF tracks", {
+    expect_true(TADGenePeak:::ask("?", ""))
+    expect_true(TADGenePeak:::ask("?", "yes"))
+    expect_false(TADGenePeak:::ask("?", "No"))
+    expect_true(TADGenePeak:::ask("?")) # nobody to ask
+    gr <- GenomicRanges::GRanges("chr1", IRanges::IRanges(1, 2))
+    expect_null(TADGenePeak:::get_ctcf("hg38", "MCF-7", gr, gr, FALSE))
+})

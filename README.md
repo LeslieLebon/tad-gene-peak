@@ -3,7 +3,7 @@
 Which genes could a ChIP-seq or ATAC-seq peak regulate? The nearest gene is not always the right one. TADGenePeak is a small R package that links **TADs, genes and peaks**: a peak and a gene are linked when they sit in the same topologically associating domain (TAD). Use it to assign peaks, enhancers or differentially accessible regions (DARs) to candidate target genes with Hi-C domains, beyond nearest-gene peak annotation.
 
 - **Bring your own files, or pick public ones.** 674 TAD sets (human and mouse), ENCODE ChIP-seq, ATAC-seq and DNase-seq peaks, TCGA ATAC-seq peaks and GENCODE genes, all already processed.
-- **See each result in UCSC.** The report has one link per TAD and per gene-peak pair, with the public tracks you picked already displayed (for ENCODE peaks, the signal too).
+- **See each result in UCSC.** The report has one link per TAD and per gene-peak pair, with the public tracks you picked already displayed (for ENCODE peaks, the signal too). TADs and peak-gene links are drawn as arcs.
 - **Test the link with differential genes.** A permutation test accounts for the fact that TADs with many genes hit everything more often.
 
 ![rs6983267, POU5F1B and MYC in the same TAD](man/figures/myc_example.png)
@@ -61,6 +61,8 @@ Rscript $CLI --genome hg38 --tads my_tads.bed --genes gencode:v50 --peaks my_pea
 
 Files are downloaded from their source on first use, then kept on your computer. The first use of a GENCODE annotation takes about a minute. Please cite the original studies: the `reference` column gives the GEO, ENCODE or 4DN accession.
 
+**Are the boundaries supported by CTCF?** The tool asks if you want to see CTCF (`ctcf = TRUE` or `FALSE` answers in advance; `--ctcf yes` or `no` on the command line). If so, for public data on hg38, hg19 or mm10, the ENCODE CTCF signal and peaks of the TAD cells are added to the UCSC links, with the same treatment if ENCODE has it, otherwise from untreated cells. If ENCODE has no CTCF for these cells, those of the peaks are used, and the track says so. For your own files, give the cell type with `cell = "MCF-7"`. CTCF near a boundary supports it but does not prove it: CTCF also binds inside TADs, and some boundaries have none.
+
 **Which TADs?** Use the cell type you study, or a close one. The `ucsc:tadsEncode` and `rao2014` sets hold contact domains, which are smaller than classical TADs and leave large parts of the genome out. The other sets cover most of the genome.
 
 ## Your own files
@@ -77,9 +79,10 @@ BED files are read as 0-based, tables with a header as 1-based. All files must u
 - `*_links.tsv`: one row per TAD-gene-peak trio. `distance_to_tss` is negative when the peak is upstream. `gene_rank` ranks the genes linked to each peak: differential genes first, then the closest TSS.
 - `*_tads.tsv`: one row per TAD, with its genes, number of peaks and peak density. With `deg`, `deg_status` is `up`, `down`, `mixed`, `none` or `no_gene`.
 - `*_stats.tsv` (with `deg`): do TADs with only up (or only down) genes hold a peak more often than expected? Read `enrichment` and `permutation_p`.
+- `*_boundaries.tsv`: share of TAD boundaries with a CTCF peak within 20 kb, and the same share after moving the boundaries by 100 to 300 kb.
 - `*_report.html`: clickable UCSC links.
 
-**Privacy:** nothing you load is sent anywhere. A UCSC link holds only coordinates and the names of public tracks, so your own peaks do not appear in UCSC. UCSC does receive the coordinates of the region you click. Opening a link hides the other UCSC tracks of your current session.
+**Privacy:** nothing you load is sent anywhere. A UCSC link holds only public data and the coordinates of the row you click (its TAD, or its peak and gene), which UCSC receives when you open it. The rest of your peaks and TADs do not appear in UCSC. Opening a link hides the other UCSC tracks of your current session.
 
 ## How it works
 

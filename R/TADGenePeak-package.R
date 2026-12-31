@@ -8,7 +8,7 @@
 #' @keywords internal
 #' @import GenomicRanges
 #' @importFrom GenomeInfoDb seqlevels seqlevels<- seqnames
-#' @importFrom IRanges IRanges findOverlaps
+#' @importFrom IRanges IRanges findOverlaps overlapsAny
 #' @importFrom S4Vectors DataFrame mcols mcols<- metadata metadata<- queryHits
 #'   subjectHits countQueryHits countSubjectHits
 #' @importFrom stats ave chisq.test fisher.test

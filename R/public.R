@@ -108,7 +108,7 @@ encode_table <- function(query) {
     on.exit(unlink(tmp))
     download.file(url, tmp, quiet = TRUE, mode = "wb")
     read.delim(tmp, skip = 1L, quote = "", stringsAsFactors = FALSE,
-        check.names = FALSE, colClasses = "character")
+        check.names = FALSE, colClasses = "character", encoding = "UTF-8")
 }
 
 query_item <- function(key, value) {
@@ -216,6 +216,7 @@ getPublicData <- function(id, genome, geneType = NULL) {
     )
     metadata(gr)$genome <- genome
     metadata(gr)$id <- id
+    if (source %in% c("ucsc", "rao2014")) metadata(gr)$cell <- entry$cell
     metadata(gr)$ucsc <- switch(source,
         ucsc = list(tracks = c(entry$parent, sub("^ucsc:", "", id))),
         gencode = list(tracks = "knownGene"),
@@ -255,12 +256,21 @@ get_tcga <- function(cancer) {
     readRegions(file)
 }
 
-get_encode <- function(id, genome) {
+encode_info <- function(id) {
     tmp <- tempfile(fileext = ".json")
     on.exit(unlink(tmp))
     download.file(paste0(ENCODE_URL, "/files/", id, "/?format=json"), tmp,
         quiet = TRUE, mode = "wb")
-    info <- jsonlite::fromJSON(tmp)
+    jsonlite::fromJSON(tmp)
+}
+
+encode_label <- function(info) {
+    paste(info$biosample_ontology$term_name,
+        if (is.null(info$target$label)) info$assay_title else info$target$label)
+}
+
+get_encode <- function(id, genome) {
+    info <- encode_info(id)
     if (!identical(names(encode_assembly)[encode_assembly == info$assembly],
         genome)) {
         stop(id, " is on ", info$assembly, ", not ", genome, ".", call. = FALSE)
@@ -274,22 +284,22 @@ get_encode <- function(id, genome) {
         # ENCODE names narrowPeak files .bed.gz: use the name to keep the summit.
         link <- tempfile(fileext = ".narrowPeak.gz")
         file.copy(path, link)
-        on.exit(unlink(link), add = TRUE)
+        on.exit(unlink(link))
         path <- link
     }
     gr <- readRegions(path)
-    label <- paste(info$biosample_ontology$term_name,
-        if (is.null(info$target$label)) info$assay_title else info$target$label)
-    metadata(gr)$ucsc <- encode_track(id, info, label)
+    metadata(gr)$ucsc <- encode_track(id, info, encode_label(info))
+    metadata(gr)$cell <- info$biosample_ontology$term_name
+    metadata(gr)$condition <- paste(info$simple_biosample_summary)
     gr
 }
 
 # UCSC reads bigBed and bigWig files directly from ENCODE: find the bigBed made
 # from this BED and, for peaks, the signal they were called on.
-encode_track <- function(id, info, label) {
+encode_track <- function(id, info, label, color = "0,90,160", note = "") {
     line <- function(type, name, text, options, url) {
         paste0("track type=", type, " name=\"", label, " ", name,
-            "\" description=\"ENCODE ", text, "\" ", options,
+            "\" description=\"ENCODE ", text, note, "\" ", options,
             " bigDataUrl=", url)
     }
     lines <- character()
@@ -297,8 +307,8 @@ encode_track <- function(id, info, label) {
         signal <- encode_signal(info)
         if (!is.null(signal)) {
             lines <- line("bigWig", "signal", paste(signal$id, label,
-                signal$type), "visibility=full autoScale=on color=0,90,160",
-                signal$url)
+                signal$type), paste0("visibility=full autoScale=on color=",
+                color), signal$url)
         }
     }
     big <- encode_table(c("type=File", "status=released", "file_format=bigBed",
