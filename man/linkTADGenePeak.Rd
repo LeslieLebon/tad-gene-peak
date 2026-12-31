@@ -18,7 +18,8 @@ linkTADGenePeak(
   peakOverlap = FALSE,
   nPerm = 1000L,
   cell = NULL,
-  ctcf = NULL
+  ctcf = NULL,
+  showMine = NULL
 )
 }
 \arguments{
@@ -54,6 +55,10 @@ public TADs or, failing that, of the public peaks.}
 UCSC links, and compare them with the TAD boundaries? The same treatment is
 used if ENCODE has it, otherwise untreated cells. \code{TRUE}, \code{FALSE}, or \code{NULL}
 to be asked (in a script, where nobody can answer, \code{NULL} means yes).}
+
+\item{showMine}{Show your own peaks and the differential genes (up in red, down
+in blue) in the UCSC links? Opening a link then sends those of the region to
+UCSC. \code{TRUE}, \code{FALSE}, or \code{NULL} to be asked (in a script, \code{NULL} means no).}
 }
 \value{
 A list with \code{links} (one row per TAD-gene-peak trio), \code{tads} (one row

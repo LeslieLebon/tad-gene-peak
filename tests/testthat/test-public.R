@@ -100,3 +100,21 @@ test_that("the user can refuse the CTCF tracks", {
     gr <- GenomicRanges::GRanges("chr1", IRanges::IRanges(1, 2))
     expect_null(TADGenePeak:::get_ctcf("hg38", "MCF-7", gr, gr, FALSE))
 })
+
+test_that("own peaks and DEGs are in the links only on request", {
+    text <- function(...) {
+        res <- run("dar.csv", deg = ex("deg.csv"), genome = "hg38", ...)
+        f <- suppressMessages(writeResults(res, tempfile()))
+        URLdecode(paste(readLines(grep("html", f, value = TRUE)), collapse = "\n"))
+    }
+    expect_false(grepl("My peaks|name=\"DEG", text()))
+    shown <- text(showMine = TRUE)
+    expect_match(shown, "track name=\"My peaks\"", fixed = TRUE)
+    expect_match(shown, " 210,0,0", fixed = TRUE)
+    region <- data.frame(chr = "chr1", start = 1, end = 1e6)
+    own <- list(peaks = data.frame(chr = "chr1", start = 1:200 * 1000,
+        end = 1:200 * 1000, score = 1:200))
+    lines <- strsplit(TADGenePeak:::own_tracks(own, region), "\n")[[1]]
+    expect_match(lines[1], "80 of 200 shown")
+    expect_equal(lines[2], "chr1 120999 121000")
+})

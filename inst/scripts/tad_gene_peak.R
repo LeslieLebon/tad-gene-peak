@@ -39,6 +39,8 @@ args <- parse_args(OptionParser(
         make_option("--cell", help = "Cell type or tissue, for --list and to find CTCF peaks"),
         make_option("--ctcf", default = "ask", help = paste("Show the ENCODE",
             "CTCF of the same cells: yes, no or ask [%default]")),
+        make_option("--show-mine", default = "ask", help = paste("Show your own",
+            "peaks and DEGs in UCSC (sends them): yes, no or ask [%default]")),
         make_option("--target", help = "With --list peaks: protein or histone mark"),
         make_option("--assay", help = "With --list peaks: for example ATAC-seq")
     )
@@ -59,8 +61,8 @@ if (!is.null(args$list)) {
 for (name in c("tads", "genes", "peaks")) {
     if (is.null(args[[name]])) stop("Missing option: --", name, call. = FALSE)
 }
-ctcf <- switch(args$ctcf, yes = TRUE, no = FALSE, ask = NULL,
-    stop("--ctcf takes yes, no or ask", call. = FALSE))
+choice <- function(name) switch(args[[name]], yes = TRUE, no = FALSE,
+    ask = NULL, stop("--", name, " takes yes, no or ask", call. = FALSE))
 options(TADGenePeak.terminal = isatty(stdin()))
 set.seed(args$seed)
 res <- linkTADGenePeak(args$tads, args$genes, args$peaks,
@@ -70,5 +72,6 @@ res <- linkTADGenePeak(args$tads, args$genes, args$peaks,
         strsplit(args[["gene-type"]], ",")[[1]]
     },
     merge = args[["merge-tads"]], peakOverlap = args[["peak-overlap"]],
-    nPerm = args$permutations, cell = args$cell, ctcf = ctcf)
+    nPerm = args$permutations, cell = args$cell, ctcf = choice("ctcf"),
+    showMine = choice("show-mine"))
 writeResults(res, args$out)

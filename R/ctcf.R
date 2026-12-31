@@ -69,20 +69,30 @@ find_ctcf <- function(genome, sources) {
     NULL
 }
 
+# The connection stays open, so that a second question reads the next line.
+terminal <- new.env()
+read_answer <- function() {
+    if (is.null(terminal$input)) terminal$input <- file("stdin", "r")
+    readLines(terminal$input, 1L)
+}
+
 # Yes/no question in an R session or, for the command line, in a terminal. The
-# answer is yes when there is nobody to ask.
-ask <- function(question, answer = NULL) {
+# default answer is used when there is nobody to ask.
+ask <- function(question, answer = NULL, default = TRUE) {
     if (is.null(answer)) {
         answer <- if (interactive()) {
             readline(question)
         } else if (isTRUE(getOption("TADGenePeak.terminal"))) {
             cat(question, file = stderr())
-            readLines(file("stdin"), 1L)
+            read_answer()
         } else {
-            "yes"
+            ""
         }
     }
-    !any(grepl("^\\s*n", answer, ignore.case = TRUE))
+    if (!length(answer) || !grepl("^\\s*[yn]", answer, ignore.case = TRUE)) {
+        return(default)
+    }
+    grepl("^\\s*y", answer, ignore.case = TRUE)
 }
 
 # CTCF peaks and UCSC tracks for the cells of the TADs or, failing that, of the

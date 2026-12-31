@@ -16,12 +16,14 @@
 #'   `start`, `end` and `name`). Each row is drawn as an arc from `start` to
 #'   `end`.
 #' @param arcTitle Title of the arc track.
+#' @param extra Optional character vector with one text per region: custom track
+#'   lines to add. Their content is sent to UCSC when the link is opened.
 #' @return A character vector of URLs.
 #' @export
 #' @examples
 #' ucscLink(data.frame(chr = "chr17", start = 7600000, end = 7800000), "hg38")
 ucscLink <- function(regions, genome, highlight = NULL, tracks = list(),
-                     arcs = NULL, arcTitle = "TADs") {
+                     arcs = NULL, arcTitle = "TADs", extra = NULL) {
     check_genome(genome)
     enc <- function(x) vapply(x, URLencode, "", reserved = TRUE,
         USE.NAMES = FALSE)
@@ -52,7 +54,7 @@ ucscLink <- function(regions, genome, highlight = NULL, tracks = list(),
             span(highlight), "#fff3b0")))
     }
     custom <- unlist(lapply(tracks, `[[`, "custom"))
-    if (!length(custom) && is.null(arcs)) {
+    if (!length(custom) && is.null(arcs) && is.null(extra)) {
         # "tads" also opens other TAD tracks that are on by default.
         return(paste0(url, if (length(sub)) "&tads_hideKids=1",
             "&hideTracks=1"))
@@ -63,14 +65,15 @@ ucscLink <- function(regions, genome, highlight = NULL, tracks = list(),
         x$tracks[1]
     }))))
     head <- c("browser hide all", paste("browser pack", top))
-    text <- if (is.null(arcs)) {
-        paste(c(head, custom), collapse = "\n")
-    } else {
-        vapply(arcs, function(x) {
-            if (nrow(x)) x$chr <- chrom(x$chr)
-            paste(c(head, arc_track(x, arcTitle), custom), collapse = "\n")
-        }, "", USE.NAMES = FALSE)
-    }
+    text <- vapply(seq_len(nrow(regions)), function(i) {
+        x <- arcs[[i]]
+        if (!is.null(x)) {
+            x$chr <- chrom(x$chr)
+            x <- arc_track(x, arcTitle)
+        }
+        more <- extra[i]
+        paste(c(head, x, more[nzchar(more)], custom), collapse = "\n")
+    }, "")
     paste0(url, "&hgct_customText=", enc(text))
 }
 
@@ -104,6 +107,53 @@ tad_arcs <- function(res, region, rows, max = 10L) {
     }
     lapply(found, function(i) data.frame(chr = all$chr[i],
         start = all$tad_start[i], end = all$tad_end[i], name = all$tad_id[i]))
+}
+
+# Custom tracks with the user's differential genes (red: up, blue: down) and
+# peaks in each region. Web servers refuse links above about 8,000 characters, so
+# the best peaks are kept when there are too many.
+own_tracks <- function(own, region, maxGenes = 20L, maxPeaks = 80L) {
+    if (is.null(own)) return(NULL)
+    chrom <- function(x) ifelse(grepl("^chr", x), x,
+        paste0("chr", sub("^MT$", "M", x)))
+    num <- function(v) format(v, scientific = FALSE, trim = TRUE)
+    hits <- function(x) {
+        if (is.null(x)) return(vector("list", nrow(region)))
+        h <- suppressWarnings(findOverlaps(
+            GRanges(region$chr, IRanges(region$start, region$end)),
+            GRanges(x$chr, IRanges(x$start, x$end))))
+        split(subjectHits(h), factor(queryHits(h),
+            levels = seq_len(nrow(region))))
+    }
+    count <- function(shown, all) {
+        if (shown < all) paste0(" (", shown, " of ", all, " shown)") else ""
+    }
+    in_genes <- hits(own$genes)
+    in_peaks <- hits(own$peaks)
+    vapply(seq_len(nrow(region)), function(i) {
+        text <- character()
+        all <- in_genes[[i]]
+        if (length(all)) {
+            x <- own$genes[utils::head(all, maxGenes), ]
+            text <- c(paste0("track name=\"DEG\" description=\"Differential ",
+                "genes: up red, down blue", count(nrow(x), length(all)),
+                "\" visibility=pack itemRgb=On"),
+                paste(chrom(x$chr), num(x$start - 1), num(x$end),
+                    gsub("\\s+", "_", x$name), 0, x$strand, num(x$start - 1),
+                    num(x$end), ifelse(x$status == "up", "210,0,0", "0,70,220")))
+        }
+        all <- in_peaks[[i]]
+        if (length(all)) {
+            best <- if (is.null(own$peaks$score)) all else
+                all[order(-own$peaks$score[all])]
+            x <- own$peaks[sort(utils::head(best, maxPeaks)), ]
+            text <- c(text, paste0("track name=\"My peaks\" description=\"My ",
+                "peaks", count(nrow(x), length(all)),
+                "\" visibility=dense color=0,110,50"),
+                paste(chrom(x$chr), num(x$start - 1), num(x$end)))
+        }
+        paste(text, collapse = "\n")
+    }, "")
 }
 
 #' Write the results
@@ -187,7 +237,8 @@ report_html <- function(res, max_rows) {
         note <- paste0("<p>", nrow(shown), " of ", nrow(df), " rows shown.</p>")
         if (!nrow(shown)) return(c(paste0("<h2>", title, "</h2>"), note))
         url <- ucscLink(region(shown), res$genome, highlight(shown),
-            res$ucscTracks, arcs(shown), arc_title)
+            res$ucscTracks, arcs(shown), arc_title,
+            own_tracks(res$own, region(shown)))
         c(paste0("<h2>", title, "</h2>"), note,
             html_table(shown[intersect(columns, names(shown))], url))
     }
@@ -218,7 +269,15 @@ report_html <- function(res, max_rows) {
         "<p>Links open the UCSC Genome Browser. The TAD (first table) or the",
         "peak (second table) is highlighted. Arcs join the two ends of each",
         "TAD (first table), or the peak and the gene (second table).</p>",
-        "<p>A link holds the coordinates of its row and public data only.</p>",
+        if (is.null(res$own)) {
+            c("<p>A link holds the coordinates of its row and public data only.",
+                "Your own peaks and differential genes are not displayed: use",
+                "<code>showMine = TRUE</code> to see them.</p>")
+        } else {
+            c("<p>Your peaks (green) and differential genes (up in red, down in",
+                "blue) are in the links: opening one sends those of the region",
+                "to UCSC.</p>")
+        },
         hidden, ctcf_note(res),
         section("TADs with genes and peaks", tads,
             c("tad_id", "n_genes", "n_peaks", "ctcf_at_start", "ctcf_at_end",

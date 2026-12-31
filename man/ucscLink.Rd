@@ -10,7 +10,8 @@ ucscLink(
   highlight = NULL,
   tracks = list(),
   arcs = NULL,
-  arcTitle = "TADs"
+  arcTitle = "TADs",
+  extra = NULL
 )
 }
 \arguments{
@@ -30,6 +31,9 @@ of \code{\link[=linkTADGenePeak]{linkTADGenePeak()}}.}
 \code{end}.}
 
 \item{arcTitle}{Title of the arc track.}
+
+\item{extra}{Optional character vector with one text per region: custom track
+lines to add. Their content is sent to UCSC when the link is opened.}
 }
 \value{
 A character vector of URLs.

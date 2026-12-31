@@ -165,6 +165,9 @@ summarise_tads <- function(tads, tad_id, genes, gene_hits, peak_hits, status) {
 #'   UCSC links, and compare them with the TAD boundaries? The same treatment is
 #'   used if ENCODE has it, otherwise untreated cells. `TRUE`, `FALSE`, or `NULL`
 #'   to be asked (in a script, where nobody can answer, `NULL` means yes).
+#' @param showMine Show your own peaks and the differential genes (up in red, down
+#'   in blue) in the UCSC links? Opening a link then sends those of the region to
+#'   UCSC. `TRUE`, `FALSE`, or `NULL` to be asked (in a script, `NULL` means no).
 #' @return A list with `links` (one row per TAD-gene-peak trio), `tads` (one row
 #'   per TAD), `stats` (if `deg` is given, see [testTADs()]), `genome` and
 #'   `ucscTracks` (the public tracks to display in UCSC). With CTCF peaks, `tads`
@@ -180,7 +183,7 @@ linkTADGenePeak <- function(tads, genes, peaks, genome = NULL, deg = NULL,
                             maxPadj = 0.05, minLFC = 0, maxDistance = Inf,
                             geneType = NULL, merge = FALSE,
                             peakOverlap = FALSE, nPerm = 1000L, cell = NULL,
-                            ctcf = NULL) {
+                            ctcf = NULL, showMine = NULL) {
     if (!is.null(genome)) check_genome(genome)
     tads <- load_input(tads, genome, readRegions)
     if (is.character(genes) && !file.exists(genes) && is_public_id(genes)) {
@@ -248,9 +251,38 @@ linkTADGenePeak <- function(tads, genes, peaks, genome = NULL, deg = NULL,
             tracks <- c(tracks[1:2], list(found$track), tracks[3])
         }
     }
+    res$own <- get_own(genome, genes, status, peaks, showMine)
     res$publicTADs <- !is.null(metadata(tads)$id)
     res$ucscTracks <- Filter(Negate(is.null), tracks)
     res
+}
+
+# The user's peaks and differential genes, if they agree to show them in UCSC.
+get_own <- function(genome, genes, status, peaks, show = NULL) {
+    mine <- is.null(metadata(peaks)$id)
+    if (is.null(genome) || (!mine && is.null(status))) return(NULL)
+    if (is.null(show)) {
+        show <- ask(paste0("Show ", paste(c(if (mine) "your peaks",
+            if (!is.null(status)) "the differential genes"), collapse = " and "),
+            " in UCSC? Opening a link then sends those of the region to UCSC. ",
+            "[y/N] "), default = FALSE)
+    }
+    if (!show) return(NULL)
+    table <- function(gr) data.frame(chr = as.character(seqnames(gr)),
+        start = start(gr), end = end(gr))
+    own <- list()
+    if (mine) {
+        own$peaks <- table(peaks)
+        score <- mcols(peaks)$score
+        if (is.numeric(score) && !anyNA(score)) own$peaks$score <- score
+    }
+    if (!is.null(status)) {
+        deg <- status != "none"
+        own$genes <- cbind(table(genes[deg]), name = genes$gene_name[deg],
+            strand = sub("*", ".", as.character(strand(genes[deg])),
+                fixed = TRUE), status = status[deg])
+    }
+    own
 }
 
 # Table of links, ordered by TAD, peak and gene rank.
