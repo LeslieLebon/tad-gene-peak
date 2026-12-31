@@ -79,7 +79,7 @@ BED files are read as 0-based, tables with a header as 1-based. All files must u
 - `*_stats.tsv` (with `deg`): do TADs with only up (or only down) genes hold a peak more often than expected? Read `enrichment` and `permutation_p`.
 - `*_report.html`: clickable UCSC links.
 
-**Privacy:** nothing you load is sent anywhere. A UCSC link holds only coordinates and the names of public tracks, so your own peaks do not appear in UCSC. UCSC does receive the coordinates of the region you click. Opening a link hides the other tracks of your current UCSC session.
+**Privacy:** nothing you load is sent anywhere. A UCSC link holds only coordinates and the names of public tracks, so your own peaks do not appear in UCSC. UCSC does receive the coordinates of the region you click. Opening a link hides the other UCSC tracks of your current session.
 
 ## How it works
 

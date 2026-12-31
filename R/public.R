@@ -278,8 +278,8 @@ get_encode <- function(id, genome) {
         path <- link
     }
     gr <- readRegions(path)
-    label <- paste(c(info$biosample_ontology$term_name, info$target$label,
-        info$assay_title), collapse = " ")
+    label <- paste(info$biosample_ontology$term_name,
+        if (is.null(info$target$label)) info$assay_title else info$target$label)
     metadata(gr)$ucsc <- encode_track(id, info, label)
     gr
 }
@@ -289,10 +289,10 @@ encode_track <- function(id, info, label) {
     big <- encode_table(c("type=File", "status=released", "file_format=bigBed",
         query_item("assembly", info$assembly),
         query_item("derived_from", paste0("/files/", id, "/")),
-        "field=accession", "field=href"))
+        "field=accession", "field=cloud_metadata.url"))
     if (!nrow(big)) return(NULL)
     type <- if (grepl("narrowPeak", info$file_type)) "bigNarrowPeak" else "bigBed"
-    list(custom = paste0("track type=", type, " name=\"", label,
-        "\" description=\"ENCODE ", id, " ", label,
-        "\" visibility=pack bigDataUrl=", ENCODE_URL, big[[2]][1]))
+    list(custom = paste0("track type=", type, " name=\"", label, " ", id,
+        "\" description=\"ENCODE ", id, " ", label, " ", info$output_type,
+        "\" visibility=pack bigDataUrl=", big[[2]][1]))
 }

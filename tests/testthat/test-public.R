@@ -25,7 +25,13 @@ test_that("UCSC links hold the region and the public tracks", {
         fixed = TRUE)
     expect_match(u, "highlight=hg38.chr1%3A100000-2000000%23fff3b0",
         fixed = TRUE)
-    expect_match(u, "hgct_customText=track%20name%3D%22a%20b%22", fixed = TRUE)
+    # "hideTracks" would hide the custom tracks too.
+    expect_false(grepl("hideTracks", u))
+    text <- strsplit(URLdecode(sub(".*hgct_customText=", "", u)), "\n")[[1]]
+    expect_equal(text, c("browser hide all", "browser pack knownGene",
+        "browser pack tadsEncode",
+        "track name=\"a b\" bigDataUrl=https://e.org/x.bigBed"))
+    expect_match(ucscLink(r, "hg38"), "&hideTracks=1", fixed = TRUE)
 })
 
 test_that("the report escapes names and links every row", {

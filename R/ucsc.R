@@ -28,7 +28,7 @@ ucscLink <- function(regions, genome, highlight = NULL, tracks = list()) {
         paste0(chrom(df$chr), ":", num(df$start), "-", num(df$end))
     }
     url <- paste0("https://genome.ucsc.edu/cgi-bin/hgTracks?db=", genome,
-        "&position=", enc(span(regions)), "&hideTracks=1")
+        "&position=", enc(span(regions)))
     native <- unique(c("knownGene", unlist(lapply(tracks, `[[`, "tracks"))))
     # Subtracks (parent_child) are off by default and need "_sel=1".
     settings <- paste0(native, "=pack")
@@ -42,11 +42,14 @@ ucscLink <- function(regions, genome, highlight = NULL, tracks = list()) {
             span(highlight), "#fff3b0")))
     }
     custom <- unlist(lapply(tracks, `[[`, "custom"))
-    if (length(custom)) {
-        url <- paste0(url, "&hgct_customText=",
-            enc(paste(custom, collapse = "\n")))
-    }
-    url
+    if (!length(custom)) return(paste0(url, "&hideTracks=1"))
+    # "hideTracks=1" also hides the custom tracks loaded by the same link.
+    # "browser" lines are applied before these tracks are added.
+    top <- unique(c("knownGene", unlist(lapply(tracks, function(x) {
+        x$tracks[1]
+    }))))
+    lines <- c("browser hide all", paste("browser pack", top), custom)
+    paste0(url, "&hgct_customText=", enc(paste(lines, collapse = "\n")))
 }
 
 #' Write the results
