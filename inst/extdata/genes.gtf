@@ -1,0 +1,5 @@
+chr1	example	gene	20001	30000	.	+	.	gene_id "G1"; gene_name "GeneA"; gene_type "protein_coding";
+chr1	example	gene	60001	70000	.	-	.	gene_id "G2"; gene_name "GeneB"; gene_type "protein_coding";
+chr1	example	gene	95001	120000	.	-	.	gene_id "G3"; gene_name "GeneC"; gene_type "lncRNA";
+chr2	example	gene	10001	15000	.	+	.	gene_id "G4"; gene_name "GeneD"; gene_type "protein_coding";
+chr2	example	gene	90001	95000	.	+	.	gene_id "G5"; gene_name "GeneE"; gene_type "protein_coding";

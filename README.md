@@ -1,0 +1,127 @@
+# TADGenePeak
+
+Which genes could a ChIP-seq or ATAC-seq peak regulate? The nearest gene is not always the right one. TADGenePeak is a small R package that links **TADs, genes and peaks**: a peak and a gene are linked when they sit in the same topologically associating domain (TAD).
+
+- **Bring your own files, or pick public ones.** 674 TAD sets (human and mouse), ENCODE ChIP-seq, ATAC-seq and DNase-seq peaks, TCGA ATAC-seq peaks and GENCODE genes, all already processed.
+- **See each result in UCSC.** The report has one link per TAD and per gene-peak pair, with the public tracks you picked already displayed.
+- **Test the link with differential genes.** A permutation test accounts for the fact that TADs with many genes hit everything more often.
+
+![rs6983267, POU5F1B and MYC in the same TAD](man/figures/myc_example.png)
+
+## Install
+
+```r
+install.packages(c("BiocManager", "remotes", "optparse"))
+BiocManager::install("LeslieLebon/tad-gene-peak")
+```
+
+## Quick start
+
+With public data only:
+
+```r
+library(TADGenePeak)
+
+listPublicTADs("hg38", cell = "MCF7")               # pick TADs
+searchEncodePeaks("hg38", "MCF-7", target = "CTCF")  # pick peaks
+
+res <- linkTADGenePeak(
+    tads = "ucsc:tads3dgb_265",   # VCaP TADs, 3D Genome Browser
+    genes = "gencode:v50",
+    peaks = "tcga:PRAD",          # prostate cancer ATAC-seq, TCGA
+    genome = "hg38", geneType = "protein_coding", maxDistance = 500000
+)
+writeResults(res, "prostate")     # tables and prostate_report.html
+```
+
+With your own files (the small example files are made up):
+
+```r
+ex <- function(f) system.file("extdata", f, package = "TADGenePeak")
+res <- linkTADGenePeak(ex("tads.bed"), ex("genes.gtf"), ex("dar.csv"),
+    genome = "hg38", deg = ex("deg.csv"))
+```
+
+From the command line:
+
+```bash
+CLI=$(Rscript -e 'cat(system.file("scripts/tad_gene_peak.R", package = "TADGenePeak"))')
+Rscript $CLI --list tads --genome hg38 --cell MCF7
+Rscript $CLI --genome hg38 --tads my_tads.bed --genes gencode:v50 --peaks my_peaks.narrowPeak --deg deg.csv --out results
+```
+
+## Public data
+
+| Data | Source | Genomes | How to list it |
+|---|---|---|---|
+| TADs | 3D Genome Browser 2.0 (494 sets), ENCODE (163), Dixon 2012, Rao 2014, TAD Map | hg38, hg19, mm10, mm9 (one set) | `listPublicTADs()` |
+| Peaks | ENCODE ChIP-seq, ATAC-seq, DNase-seq | hg38, hg19, mm10 | `searchEncodePeaks()` |
+| Peaks | TCGA ATAC-seq, 23 cancer types | hg38 | `listTCGAPeaks()` |
+| Genes | GENCODE | hg38, hg19, mm10, mm9 | `listPublicGenes()` |
+
+Files are downloaded from their source on first use, then kept on your computer. The first use of a GENCODE annotation takes about a minute. Please cite the original studies: the `reference` column gives the GEO, ENCODE or 4DN accession.
+
+**Which TADs?** Use the cell type you study, or a close one. The `ucsc:tadsEncode` and `rao2014` sets hold contact domains, which are smaller than classical TADs and leave large parts of the genome out. The other sets cover most of the genome.
+
+## Your own files
+
+- **TADs:** BED, BEDPE, or a table with `chr`, `start`, `end`.
+- **Genes:** GTF, GFF3, BED6 or a table.
+- **Peaks or DARs:** BED, narrowPeak, broadPeak, CSV or TSV. Extra columns such as log2FC and FDR are kept.
+- **Differential genes (optional):** a table with a gene name or id, and either a `status` column (`up`/`down`) or `log2FoldChange` and `padj`.
+
+BED files are read as 0-based, tables with a header as 1-based. All files must use the same genome. The package checks this for public data only.
+
+## Results
+
+- `*_links.tsv`: one row per TAD-gene-peak trio. `distance_to_tss` is negative when the peak is upstream. `gene_rank` ranks the genes linked to each peak: differential genes first, then the closest TSS.
+- `*_tads.tsv`: one row per TAD, with its genes, number of peaks and peak density. With `deg`, `deg_status` is `up`, `down`, `mixed`, `none` or `no_gene`.
+- `*_stats.tsv` (with `deg`): do TADs with only up (or only down) genes hold a peak more often than expected? Read `enrichment` and `permutation_p`.
+- `*_report.html`: clickable UCSC links.
+
+**Privacy:** nothing you load is sent anywhere. A UCSC link holds only coordinates and the names of public tracks, so your own peaks do not appear in UCSC. UCSC does receive the coordinates of the region you click. Opening a link hides the other tracks of your current UCSC session.
+
+## How it works
+
+- A gene belongs to the TAD that holds its TSS; a peak to the TAD that holds its summit (narrowPeak) or centre. `peakOverlap = TRUE` assigns a peak to every TAD it touches.
+- `merge = TRUE` first merges TADs that overlap by at least 10 bp.
+- The permutation test shuffles the up/down/none labels among genes, so the gene count and the peaks of each TAD stay the same. The chi-squared and Fisher p-values, which ignore this bias, are given for comparison.
+
+## Example: a cancer risk variant and MYC
+
+The colorectal cancer risk variant rs6983267 lies in a gene desert. The nearest protein-coding TSS is *POU5F1B*, 13 kb away. The gene it is best known to act on is *MYC*, 334 kb away. TADGenePeak links the H3K27ac peak over the variant to exactly two protein-coding genes, *POU5F1B* and *MYC*.
+
+| Gene | Distance from peak summit to TSS | Nearest gene |
+|---|---|---|
+| *POU5F1B* | 12,853 bp | yes |
+| *MYC* | 333,998 bp | no |
+
+Reproduce it with [`inst/scripts/myc_example.R`](inst/scripts/myc_example.R). Data (hg19): TADs from DLD-1 cells ([ENCFF569KNS](https://www.encodeproject.org/files/ENCFF569KNS/)), H3K27ac peaks from HCT116 cells ([ENCFF590YIB](https://www.encodeproject.org/files/ENCFF590YIB/)), GENCODE v19 genes. Evidence for *MYC*: [Pomerantz et al., 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2763485) and [Sur et al., 2012](https://pubmed.ncbi.nlm.nih.gov/23118011/).
+
+**What this example does not show**
+
+- The tool lists candidates. It does not rank *MYC* above *POU5F1B* or prove regulation.
+- This locus was chosen because the answer is known and the TAD holds few genes. Genome-wide, the same files give a median of 9 candidate genes per linked peak.
+- The result depends on the TADs used. Of 13 ENCODE hg19 files checked, 7 place the variant and the *MYC* TSS in the same TAD.
+- It also depends on the peaks used. A second HCT116 H3K27ac file ([ENCFF282NVG](https://www.encodeproject.org/files/ENCFF282NVG/)) has no peak at the variant.
+
+## Limits
+
+- Each gene has one TSS: the start of the gene in the annotation. Genes with several promoters, and other annotation versions, can give other distances.
+- Sharing a TAD does not prove regulation. Links are candidates to test.
+- The permutation test treats genes as independent. Neighbouring genes that respond together make its p-values too optimistic.
+- Use expressed genes rather than all genes as the background of the test.
+
+## Related work
+
+[InTAD](https://bioconductor.org/packages/InTAD/) also links enhancers and genes within TADs, using the correlation of their signals across samples. TADGenePeak needs no sample matrix: it works from a list of peaks, and adds public data and UCSC links.
+
+## Tests
+
+```bash
+R CMD build . && R CMD check TADGenePeak_*.tar.gz
+```
+
+## License
+
+[GPL-3](LICENSE)

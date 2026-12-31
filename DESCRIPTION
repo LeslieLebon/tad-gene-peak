@@ -1,0 +1,27 @@
+Package: TADGenePeak
+Title: Link Genes and ChIP-seq or ATAC-seq Peaks Within the Same TAD
+Version: 0.99.0
+Authors@R: person("Leslie", "Lebon", role = c("aut", "cre"),
+    email = "LeslieLebon@users.noreply.github.com")
+Description: Links genes and regulatory regions (ChIP-seq peaks, ATAC-seq
+    peaks or differentially accessible regions) that fall in the same
+    topologically associating domain (TAD). Users can bring their own files or
+    pick processed public data by genome: TADs from published Hi-C studies,
+    peaks from ENCODE and TCGA, and genes from GENCODE. Candidate genes are
+    ranked for each peak, the association between peaks and differentially
+    expressed genes is tested with a permutation test that accounts for TAD
+    gene content, and each result links to the UCSC Genome Browser with the
+    selected public tracks displayed.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.3.0), GenomicRanges
+Imports: GenomeInfoDb, IRanges, jsonlite, S4Vectors, stats,
+    tools, utils
+Suggests: optparse, testthat (>= 3.0.0)
+biocViews: Software, HiC, ChIPSeq, ATACSeq, GeneRegulation, FunctionalGenomics,
+    Epigenetics
+URL: https://github.com/LeslieLebon/tad-gene-peak
+BugReports: https://github.com/LeslieLebon/tad-gene-peak/issues
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1

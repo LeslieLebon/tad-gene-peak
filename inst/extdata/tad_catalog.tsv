@@ -1,0 +1,675 @@
+id	genome	cell	tissue	assay	reference	source	parent	url
+ucsc:tadsDixonIMR90	hg38	IMR90 fetal lung fibroblasts		Hi-C	GSE35156	Dixon et al. 2012	tadsDixon	
+ucsc:tadsDixonHESC	hg38	H1 human embryonic stem cells		Hi-C	GSE35156	Dixon et al. 2012	tadsDixon	
+ucsc:tadsEncode_ENCSR886JAM	hg38	vagina		Hi-C	ENCSR886JAM	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR008CUR	hg38	uterus		Hi-C	ENCSR008CUR	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR788FBI	hg38	endothelial cell of umbilical vein		Hi-C	ENCSR788FBI	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR258OVY	hg38	transverse colon		Hi-C	ENCSR258OVY	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR601RFS	hg38	tibial artery		Hi-C	ENCSR601RFS	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR043XTM	hg38	thyroid gland		Hi-C	ENCSR043XTM	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR870SXX	hg38	testis		Hi-C	ENCSR870SXX	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR549MGQ	hg38	T47D		Hi-C	ENCSR549MGQ	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR832CKD	hg38	T-helper 2 cell		Hi-C	ENCSR832CKD	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR949ZZD	hg38	T-helper 1 cell		Hi-C	ENCSR949ZZD	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR569OBN	hg38	stomach		Hi-C	ENCSR569OBN	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR692QWS	hg38	spleen		Hi-C	ENCSR692QWS	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR974LXZ	hg38	astrocyte of the spinal cord		Hi-C	ENCSR974LXZ	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR834DXR	hg38	SK-N-MC		Hi-C	ENCSR834DXR	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR204CGS	hg38	SK-N-DZ		Hi-C	ENCSR204CGS	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR312KHQ	hg38	SK-MEL-5		Hi-C	ENCSR312KHQ	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR998ZSP	hg38	SJCRH30		Hi-C	ENCSR998ZSP	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR123ZFD	hg38	sigmoid colon		Hi-C	ENCSR123ZFD	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR119TFS	hg38	sciatic nerve		Hi-C	ENCSR119TFS	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR862OGI	hg38	RPMI7951		Hi-C	ENCSR862OGI	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR476RFQ	hg38	right ventricle myocardium superior		Hi-C	ENCSR476RFQ	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR921BHU	hg38	right ventricle myocardium inferior		Hi-C	ENCSR921BHU	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR673UZF	hg38	upper lobe of right lung		Hi-C	ENCSR673UZF	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR749PID	hg38	lower lobe of right lung		Hi-C	ENCSR749PID	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR173VDQ	hg38	right cardiac atrium		Hi-C	ENCSR173VDQ	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR022TPX	hg38	Ramos		Hi-C	ENCSR022TPX	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR173QPK	hg38	psoas muscle		Hi-C	ENCSR173QPK	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR557QRO	hg38	prostate gland		Hi-C	ENCSR557QRO	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR941AMF	hg38	posterior vena cava		Hi-C	ENCSR941AMF	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR169JKC	hg38	posterior cingulate gyrus		Hi-C	ENCSR169JKC	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR395DZW	hg38	placenta		Hi-C	ENCSR395DZW	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR859DRK	hg38	PC-9		Hi-C	ENCSR859DRK	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR038TZA	hg38	PC-3		Hi-C	ENCSR038TZA	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR121ALS	hg38	body of pancreas		Hi-C	ENCSR121ALS	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR408HOG	hg38	pancreas		Hi-C	ENCSR408HOG	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR584RBV	hg38	Panc1		Hi-C	ENCSR584RBV	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR872ZCP	hg38	ovary		Hi-C	ENCSR872ZCP	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR088BOG	hg38	OCI-LY7		Hi-C	ENCSR088BOG	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR489OCU	hg38	NCI-H460		Hi-C	ENCSR489OCU	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR971CJS	hg38	natural killer cell		Hi-C	ENCSR971CJS	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR215PTV	hg38	naive thymus-derived CD4-positive, alpha-beta T cell		Hi-C	ENCSR215PTV	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR305RTT	hg38	motor neuron		Hi-C	ENCSR305RTT	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR754GTX	hg38	mesodermal cell		Hi-C	ENCSR754GTX	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR660LPJ	hg38	MCF-7		Hi-C	ENCSR660LPJ	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR370TFL	hg38	MCF 10A		Hi-C	ENCSR370TFL	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR707XVJ	hg38	mammary epithelial cell		Hi-C	ENCSR707XVJ	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR720WEB	hg38	lower leg skin		Hi-C	ENCSR720WEB	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR346DCU	hg38	LNCaP clone FGC		Hi-C	ENCSR346DCU	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR753CKM	hg38	right lobe of liver		Hi-C	ENCSR753CKM	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR333BMU	hg38	left ventricle myocardium superior		Hi-C	ENCSR333BMU	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR352EGR	hg38	left ventricle myocardium inferior		Hi-C	ENCSR352EGR	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR446NJD	hg38	lower lobe of left lung		Hi-C	ENCSR446NJD	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR892BZA	hg38	left lung		Hi-C	ENCSR892BZA	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR298UUL	hg38	left colon		Hi-C	ENCSR298UUL	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR975NRV	hg38	left cardiac atrium		Hi-C	ENCSR975NRV	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR044YKV	hg38	kidney		Hi-C	ENCSR044YKV	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR869CSI	hg38	keratinocyte		Hi-C	ENCSR869CSI	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR987EPR	hg38	KBM-7		Hi-C	ENCSR987EPR	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR479XDG	hg38	K562		Hi-C	ENCSR479XDG	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR510GJG	hg38	Jurkat		Hi-C	ENCSR510GJG	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR345VTI	hg38	IMR-90		Hi-C	ENCSR345VTI	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR282WPK	hg38	HUES64		Hi-C	ENCSR282WPK	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR846DUS	hg38	hTERT RPE-1		Hi-C	ENCSR846DUS	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR683EDC	hg38	HL-60/S4		Hi-C	ENCSR683EDC	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR888DEJ	hg38	HepG2		Hi-C	ENCSR888DEJ	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR982KWR	hg38	endothelial cell of hepatic sinusoid		Hi-C	ENCSR982KWR	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR908NSV	hg38	heart right ventricle		Hi-C	ENCSR908NSV	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR324EJR	hg38	heart left ventricle		Hi-C	ENCSR324EJR	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR477GZK	hg38	HCT116		Hi-C	ENCSR477GZK	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR390HMC	hg38	HAP-1		Hi-C	ENCSR390HMC	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR220MNC	hg38	GM23248		Hi-C	ENCSR220MNC	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR966QSW	hg38	GM20431		Hi-C	ENCSR966QSW	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR118FFR	hg38	GM18951		Hi-C	ENCSR118FFR	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR261EVH	hg38	GM13977		Hi-C	ENCSR261EVH	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR634FNY	hg38	GM13976		Hi-C	ENCSR634FNY	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR916MFV	hg38	GM12878		Hi-C	ENCSR916MFV	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR196MPD	hg38	GM11168		Hi-C	ENCSR196MPD	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR136MVS	hg38	gastrocnemius medialis		Hi-C	ENCSR136MVS	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR079VIJ	hg38	G401		Hi-C	ENCSR079VIJ	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR015CVF	hg38	esophagus squamous epithelium		Hi-C	ENCSR015CVF	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR274FJN	hg38	esophagus muscularis mucosa		Hi-C	ENCSR274FJN	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR944UTX	hg38	mesothelial cell of epicardium		Hi-C	ENCSR944UTX	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR551IPY	hg38	endometrial microvascular endothelial cells		Hi-C	ENCSR551IPY	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR233RDF	hg38	endodermal cell		Hi-C	ENCSR233RDF	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR393XVI	hg38	ectodermal cell		Hi-C	ENCSR393XVI	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR165UJN	hg38	dorsolateral prefrontal cortex		Hi-C	ENCSR165UJN	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR213DHH	hg38	DLD1		Hi-C	ENCSR213DHH	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR206OUF	hg38	mucosa of descending colon		Hi-C	ENCSR206OUF	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR456QYU	hg38	dendritic cell		Hi-C	ENCSR456QYU	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR439ILZ	hg38	colonic mucosa		Hi-C	ENCSR439ILZ	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR317GNS	hg38	chondrocyte		Hi-C	ENCSR317GNS	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR011GNI	hg38	astrocyte of the cerebellum		Hi-C	ENCSR011GNI	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR558BNW	hg38	CD8-positive, alpha-beta T cell		Hi-C	ENCSR558BNW	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR609PCM	hg38	CD4-positive, alpha-beta T cell		Hi-C	ENCSR609PCM	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR379TIE	hg38	CD4-positive, alpha-beta memory T cell		Hi-C	ENCSR379TIE	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR236EYO	hg38	CD14-positive monocyte		Hi-C	ENCSR236EYO	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR874HTT	hg38	head of caudate nucleus		Hi-C	ENCSR874HTT	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR556QHB	hg38	cardiac septum		Hi-C	ENCSR556QHB	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR118AQZ	hg38	Calu3		Hi-C	ENCSR118AQZ	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR401TBQ	hg38	Caki2		Hi-C	ENCSR401TBQ	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR820DYU	hg38	Caco-2		Hi-C	ENCSR820DYU	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR326YHP	hg38	breast epithelium		Hi-C	ENCSR326YHP	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR507AHE	hg38	brain microvascular endothelial cell		Hi-C	ENCSR507AHE	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR847RHU	hg38	B cell		Hi-C	ENCSR847RHU	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR464RYO	hg38	ascending aorta		Hi-C	ENCSR464RYO	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR554SLA	hg38	aorta		Hi-C	ENCSR554SLA	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR832NED	hg38	adrenal gland		Hi-C	ENCSR832NED	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR474VTW	hg38	activated T-helper 2 cell		Hi-C	ENCSR474VTW	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR902BCW	hg38	activated T-helper 1 cell		Hi-C	ENCSR902BCW	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR351NAI	hg38	activated CD8-positive, alpha-beta T cell		Hi-C	ENCSR351NAI	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR836MWK	hg38	activated CD4-positive, alpha-beta T cell		Hi-C	ENCSR836MWK	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR693PXD	hg38	activated B cell		Hi-C	ENCSR693PXD	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR195ETV	hg38	activated naive CD4-positive, alpha-beta T cell		Hi-C	ENCSR195ETV	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR291EBI	hg38	activated CD4-positive, alpha-beta memory T cell		Hi-C	ENCSR291EBI	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR343VKT	hg38	ACHN		Hi-C	ENCSR343VKT	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR455KLX	hg38	A673		Hi-C	ENCSR455KLX	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR662QKG	hg38	A549		Hi-C	ENCSR662QKG	ENCODE contact domains	tadsEncode	
+ucsc:tads3dgb_267	hg38	WSU-DLCL2 A485 treated	Lymphoid tissue	Hi-C	GSE168470	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_266	hg38	WSU-DLCL2	Lymphoid tissue	Hi-C	GSE168470	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_265	hg38	VCaP	Prostate	Hi-C	GSE172099	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_466	hg38	U2OS-Nutlin Merged MicroC	Bone	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_465	hg38	U2OS-Control Merged MicroC	Bone	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_263	hg38	U266	Blood	Hi-C	GSE87585	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_264	hg38	U-87MG	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_262	hg38	U-343MG	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_261	hg38	U-118MG	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_259	hg38	TT	Esophagus	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_258	hg38	THP-1 PMA	Blood	Hi-C	PRJNA385337	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_257	hg38	THP-1	Blood	Hi-C	PRJNA385337	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_256	hg38	TeloHAEC 4h	Blood vessel	Hi-C	GSE126200	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_255	hg38	TeloHAEC 0h	Blood vessel	Hi-C	GSE126200	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_337	hg38	T990275	Stomach	Hi-C	GSE118391	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_336	hg38	T47-D	Breast	Hi-C	GSE109229	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_335	hg38	T2000877	Stomach	Hi-C	GSE118391	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_254	hg38	T-cell	Blood	Hi-C	GSE107148	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_253	hg38	T-ALL4	Blood	Hi-C	GSE115896	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_252	hg38	T-ALL3	Blood	Hi-C	GSE115896	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_251	hg38	T-ALL2	Blood	Hi-C	GSE115896	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_250	hg38	T-ALL1	Blood	Hi-C	GSE115896	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_249	hg38	T-47D	Breast	Hi-C	GSE105697	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_334	hg38	SW780	Bladder	Hi-C	GSE148079	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_248	hg38	SW626	Colon	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_333	hg38	SW480	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_247	hg38	SW480	Colon	Hi-C	GSE116694	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_246	hg38	SW1088	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_245	hg38	Spleen	Spleen	Hi-C	GSE87112	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_244	hg38	Spinal Cord	Nerve	Hi-C	GSE105957	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_332	hg38	SNU-C1	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_243	hg38	SNU-C1	Colon	Hi-C	GSE116694	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_331	hg38	SNU-16	Stomach	Hi-C	GSE118391	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_242	hg38	Small Intestine	Small intestine	Hi-C	GSE87112	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_241	hg38	SK-OV-3	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_464	hg38	SK-N-SH-Nutlin Merged MicroC	Brain	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_463	hg38	SK-N-SH-Control Merged MicroC	Brain	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_240	hg38	SK-N-SH	Brain	Hi-C	GSE71072	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_330	hg38	SK-N-MC	Brain	Hi-C	UNPUBLISHED	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_239	hg38	SK-N-MC	Brain	Hi-C	GSE105914	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_238	hg38	SK-N-DZ WT rep3	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_237	hg38	SK-N-DZ WT rep2	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_236	hg38	SK-N-DZ WT rep1	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_235	hg38	SK-N-DZ C7C8E2	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_234	hg38	SK-N-DZ C7C8E10	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_233	hg38	SK-N-DZ C7C8D9	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_232	hg38	SK-N-DZ C7C8B1	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_231	hg38	SK-N-DZ C6C83G1	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_230	hg38	SK-N-DZ C6C81G10	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_229	hg38	SK-N-DZ C6BC81F2	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_228	hg38	SK-N-DZ C6BC81A1	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_227	hg38	SK-N-DZ C5C83G2	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_226	hg38	SK-N-DZ C5C81F11	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_225	hg38	SK-N-DZ C5BC89D4	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_224	hg38	SK-N-DZ C1C89F4	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_223	hg38	SK-N-DZ C1C84E12	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_222	hg38	SK-N-DZ C12BC83A5	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_221	hg38	SK-N-DZ C12AC84G1	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_220	hg38	SK-N-DZ C12AC84E1	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_219	hg38	SK-N-DZ C12AC82B6	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_218	hg38	SK-N-AS	Brain	Hi-C	PRJNA380394	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_217	hg38	SK-MEL-5	Skin	Hi-C	GSE105491	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_329	hg38	SK-BR-3	Breast	Hi-C	GSE109229	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_216	hg38	SJCRH30	Lung	Hi-C	GSE106015	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_215	hg38	SF9427	Brain	Hi-C	GSE162976	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_328	hg38	SCaBER	Bladder	Hi-C	GSE148079	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_327	hg38	RT-4	Bladder	Hi-C	GSE148079	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_214	hg38	RS Senescent	Lung	Hi-C	GSE130306	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_213	hg38	RS Proliferative	Lung	Hi-C	GSE130306	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_212	hg38	RPMI-8402	Blood	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_211	hg38	RPMI-8226	Blood	Hi-C	GSE87585	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_210	hg38	RPMI-7951	Skin	Hi-C	GSE106022	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_209	hg38	RPE choroid	Eye	Hi-C	GSE235726	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_326	hg38	RMG-1	Ovary	Hi-C	GSE120059	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_325	hg38	RKO	Colon	Hi-C	GSE120166	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_208	hg38	Right Ventricle	Heart	Hi-C	GSE87112	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_207	hg38	Retina 4	Eye	Hi-C	GSE202471	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_206	hg38	Retina 3	Eye	Hi-C	GSE202471	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_205	hg38	Retina 2	Eye	Hi-C	GSE202471	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_204	hg38	Retina 1	Eye	Hi-C	GSE202471	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_202	hg38	REC-1	Blood	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_201	hg38	Psoas	Muscle	Hi-C	GSE87112	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_200	hg38	PrEC	Prostate	Hi-C	GSE73782	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_417	hg38	PR-120-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_416	hg38	PR-095-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_415	hg38	PR-081-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_414	hg38	PR-056-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_413	hg38	PR-040-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_199	hg38	PC3	Prostate	Hi-C	GSE172099	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_198	hg38	Pancreas	Pancreas	Hi-C	GSE87112	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_197	hg38	PANC-1 Lib3	Pancreas	Hi-C	GSE185069	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_196	hg38	PANC-1 Lib2	Pancreas	Hi-C	GSE185069	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_195	hg38	PANC-1 Lib1	Pancreas	Hi-C	GSE185069	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_194	hg38	PANC-1	Pancreas	Hi-C	GSE105566	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_193	hg38	Ovary	Ovary	Hi-C	GSE87112	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_192	hg38	OISD6	Lung	Hi-C	GSE130306	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_191	hg38	OISD5 siNT4	Lung	Hi-C	GSE130306	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_190	hg38	OISD5 siDNMT1	Lung	Hi-C	GSE130306	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_189	hg38	OISD4	Lung	Hi-C	GSE130306	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_188	hg38	OISD2	Lung	Hi-C	GSE130306	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_187	hg38	OISD10	Lung	Hi-C	GSE130306	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_186	hg38	OISD0	Lung	Hi-C	GSE130306	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_324	hg38	OE33	Esophagus	Hi-C	GSE116694	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_323	hg38	OCI-AML-3	Blood	Hi-C	WASHU	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_185	hg38	NT LMNB1 2	Blood	Hi-C	GSE174533	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_184	hg38	NT LMNB1 1	Blood	Hi-C	GSE174533	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_183	hg38	NT control 2	Blood	Hi-C	GSE174533	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_182	hg38	NT control 1	Blood	Hi-C	GSE174533	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_701	hg38	NPCs D868N 3	Embryo	Hi-C	GSE212252	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_700	hg38	NPCs D868N 2	Embryo	Hi-C	GSE212252	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_699	hg38	NPCs D868N 1	Embryo	Hi-C	GSE212252	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_698	hg38	NPCs D868D 3	Embryo	Hi-C	GSE212252	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_697	hg38	NPCs D868D 2	Embryo	Hi-C	GSE212252	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_696	hg38	NPCs D868D 1	Embryo	Hi-C	GSE212252	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_695	hg38	NPC-Derived Neurons D868N 3	Nerve	Hi-C	GSE212252	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_694	hg38	NPC-Derived Neurons D868N 2	Nerve	Hi-C	GSE212252	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_693	hg38	NPC-Derived Neurons D868N 1	Nerve	Hi-C	GSE212252	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_692	hg38	NPC-Derived Neurons D868D 3	Nerve	Hi-C	GSE212252	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_691	hg38	NPC-Derived Neurons D868D 2	Nerve	Hi-C	GSE212252	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_690	hg38	NPC-Derived Neurons D868D 1	Nerve	Hi-C	GSE212252	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_181	hg38	NK Cell	Blood	Hi-C	GSE238045	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_180	hg38	NHEK	Skin	Hi-C	GSE63525	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_179	hg38	NHA	Brain	Hi-C	GSE162976	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_178	hg38	Neural Retina	Eye	Hi-C	GSE235726	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_177	hg38	NeuN-plus H4	Brain	Hi-C	GSE229816	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_176	hg38	NeuN-plus H3	Brain	Hi-C	GSE229816	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_175	hg38	NeuN-plus H2	Brain	Hi-C	GSE229816	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_174	hg38	NeuN-plus H1	Brain	Hi-C	GSE229816	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_173	hg38	NeuN-minus H4	Brain	Hi-C	GSE229816	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_172	hg38	NeuN-minus H3	Brain	Hi-C	GSE229816	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_171	hg38	NeuN-minus H2	Brain	Hi-C	GSE229816	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_170	hg38	NeuN-minus H1	Brain	Hi-C	GSE229816	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_653	hg38	NCI-H660	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_169	hg38	NCI-H596	Lung	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_322	hg38	NCI-H526	Lung	Hi-C	PRJNA623129	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_167	hg38	NCI-H460	Lung	Hi-C	GSE105725	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_166	hg38	NCI-H1975	Lung	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_165	hg38	NCI-H1573	Lung	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_164	hg38	NCI-H1563	Lung	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_163	hg38	NCI-H1437	Lung	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_321	hg38	NALM-6	Blood	Hi-C	GSE115494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_162	hg38	MV4-11	Blood	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_161	hg38	MOLT-4	Blood	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_160	hg38	MOLM-13 WT	Blood	Hi-C	GSE114981	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_320	hg38	MOLM-13	Blood	Hi-C	WASHU	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_159	hg38	MOLM-13	Blood	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_158	hg38	ML-2	Blood	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_157	hg38	Mino-1	Blood	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_319	hg38	MGH8416	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_318	hg38	MGH5328	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_317	hg38	MGH3535	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_316	hg38	MGH2834	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_315	hg38	MGH2231	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_314	hg38	MGH1904	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_156	hg38	MG-63	Bone	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_155	hg38	MDM 6h H5N1-UV	Blood	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_154	hg38	MDM 6h H5N1 mock	Blood	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_153	hg38	MDM 6h H5N1	Blood	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_152	hg38	MDM 18h H5N1-UV	Blood	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_151	hg38	MDM 18h H5N1 mock	Blood	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_150	hg38	MDM 18h H5N1	Blood	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_149	hg38	MDM 12h H5N1-UV	Blood	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_148	hg38	MDM 12h H5N1 mock	Blood	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_147	hg38	MDM 12h H5N1	Blood	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_146	hg38	MDM	Blood	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_145	hg38	MDA-PCa-2b	Prostate	Hi-C	GSE172099	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_144	hg38	MDA-PCa-2a	Prostate	Hi-C	GSE172099	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_143	hg38	MDA-MB-468	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_142	hg38	MDA-MB-436	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_141	hg38	MDA-MB-231	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_462	hg38	MCF-7-Nutlin Merged MicroC	Breast	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_461	hg38	MCF-7-Control Merged MicroC	Breast	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_313	hg38	MCF-7	Breast	Hi-C	GSE109229	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_140	hg38	MCF-10A	Breast	Hi-C	GSE66733	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_139	hg38	MAVER-1	Blood	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_138	hg38	Lung	Lung	Hi-C	GSE87112	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_650	hg38	LuCaP 93	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_656	hg38	LuCaP 86.2CR	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_655	hg38	LuCaP 77CR	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_654	hg38	LuCaP 70CR	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_649	hg38	LuCaP 35CR	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_660	hg38	LuCaP 173.1	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_659	hg38	LuCaP 167CR	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_658	hg38	LuCaP 147CR	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_652	hg38	LuCaP 147	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_651	hg38	LuCaP 145.2	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_657	hg38	LuCaP 105CR	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_312	hg38	LS174T	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_311	hg38	LoVo	Colon	Hi-C	GSE120166	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_310	hg38	LNCaP	Prostate	Hi-C	GSE161493	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_137	hg38	LNCaP	Prostate	Hi-C	GSE105557	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_647	hg38	LNCaP FOXA2-D28	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_648	hg38	LNCaP FOXA2-D21	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_646	hg38	LNCaP FOXA2-D14	Prostate	Hi-C	GSE239272	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_50	hg38	Epidermal Keratinocyte day6	Skin	Hi-C	GSE84662	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_49	hg38	Epidermal Keratinocyte day3	Skin	Hi-C	GSE84662	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_48	hg38	Epidermal Keratinocyte day0	Skin	Hi-C	GSE84662	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_133	hg38	KBM-7	Blood	Hi-C	GSE63525	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_309	hg38	Kasumi-1	Blood	Hi-C	WASHU	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_132	hg38	Karpas-422 A485 treated	Blood	Hi-C	GSE168470	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_128	hg38	K-562	Blood	Hi-C	PRJNA380394	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_131	hg38	K-562	Blood	Hi-C	GSE63525	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_130	hg38	K-562	Blood	Hi-C	GSE56869	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_129	hg38	K-562	Blood	Hi-C	GSE18199	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_430	hg38	Jurkat MicroC	Blood	Micro-C	GSE206131	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_126	hg38	Jurkat	Blood	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_308	hg38	Jurkat	Blood	Hi-C	GSE122958	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_127	hg38	Jurkat DMSO	Blood	Hi-C	GSE115896	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_125	hg38	JeKo-1	Lymphoid tissue	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_307	hg38	IMS-M2	Blood	Hi-C	WASHU	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_460	hg38	IMR-90-Nutlin Merged MicroC	Lung	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_459	hg38	IMR-90-Control Merged MicroC	Lung	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_124	hg38	IMR-90 TNF-a	Lung	Hi-C	GSE43070	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_122	hg38	IMR-90	Lung	Hi-C	GSE63525	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_121	hg38	IMR-90	Lung	Hi-C	GSE43070	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_123	hg38	IMR-90 Flavopiridol	Lung	Hi-C	GSE43070	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_306	hg38	IMR-5 75	Brain	Hi-C	PRJNA622577	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_120	hg38	HUVEC	Blood vessel	Hi-C	GSE63525	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_119	hg38	HTBE 6h H5N1-UV	Trachea	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_118	hg38	HTBE 6h H5N1 mock	Trachea	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_117	hg38	HTBE 6h H5N1	Trachea	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_116	hg38	HTBE 18h H5N1-UV	Trachea	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_115	hg38	HTBE 18h H5N1 mock	Trachea	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_114	hg38	HTBE 18h H5N1	Trachea	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_113	hg38	HTBE 12h H5N1-UV	Trachea	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_112	hg38	HTBE 12h H5N1 mock	Trachea	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_111	hg38	HTBE 12h H5N1	Trachea	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_110	hg38	HTBE	Trachea	Hi-C	GSE113703	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_305	hg38	HT-1376	Bladder	Hi-C	GSE148079	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_109	hg38	HSPC	Blood	Hi-C	GSE107148	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_108	hg38	HSCP Canyon del	Blood	Hi-C	GSE107148	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_107	hg38	HS578T	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_106	hg38	HPDE6c7 Lib3	Pancreas	Hi-C	GSE185069	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_105	hg38	HPDE6c7 Lib1	Pancreas	Hi-C	GSE185069	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_104	hg38	HOTTIP-KO	Blood	Hi-C	GSE114981	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_103	hg38	HMEC	Breast	Hi-C	GSE63525	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_304	hg38	HL-60 S4	Blood	Hi-C	GSE115634	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_100	hg38	HL-60	Blood	Hi-C	GSE93997	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_101	hg38	HL-60	Blood	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_102	hg38	HL-60 ATRA treated	Blood	Hi-C	GSE93997	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_99	hg38	Hippocampus	Brain	Hi-C	GSE87112	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_428	hg38	HFFc6 MicroC	Skin	Micro-C	4DNEX5F27GL2	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_458	hg38	HepG2-Nutlin Merged MicroC	Liver	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_457	hg38	HepG2-Control Merged MicroC	Liver	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_98	hg38	HepG2	Liver	Hi-C	GSE105381	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_303	hg38	HeLa-S3	Cervix	Hi-C	ENCSR693GXU	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_456	hg38	HeLa-Nutlin Merged MicroC	Cervix	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_455	hg38	HeLa-Control Merged MicroC	Cervix	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_454	hg38	HEK293-Nutlin Merged MicroC	Kidney	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_453	hg38	HEK293-Control Merged MicroC	Kidney	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_452	hg38	HCT-116-Nutlin Merged MicroC	Colon	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_97	hg38	HCT-116 RAD21-mAC no auxin	Colon	Hi-C	GSE104333	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_96	hg38	HCT-116 RAD21-mAC auxin 6hr	Colon	Hi-C	GSE104333	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_88	hg38	HCT-116	Colon	Hi-C	GSE182105	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_302	hg38	HCT-116	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_451	hg38	HCT-116 Control Merged MicroC	Colon	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_91	hg38	HCT-116 auxinamanitin	Colon	Hi-C	GSE121355	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_90	hg38	HCT-116 amanitin	Colon	Hi-C	GSE121355	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_89	hg38	HCT-116 5AZA treated	Colon	Hi-C	GSE182105	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_87	hg38	HCC70	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_86	hg38	HCC38	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_85	hg38	HCC2218	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_84	hg38	HCC2157	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_83	hg38	HCC1954	Breast	Hi-C	GSE116694	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_82	hg38	HCC1937	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_81	hg38	HCC1806	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_80	hg38	HCC1599	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_79	hg38	HCC1569	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_77	hg38	HCC1187	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_76	hg38	HAP1 Wapl KO	Blood	Hi-C	GSE95015	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_75	hg38	HAP1 Scc4 KO	Blood	Hi-C	GSE95015	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_73	hg38	HAP1	Blood	Hi-C	GSE95015	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_301	hg38	HAP1	Blood	Hi-C	GSE74072	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_74	hg38	HAP1 DKO	Blood	Hi-C	GSE95015	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_72	hg38	H9 ESC	Embryo	Hi-C	GSE116862	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_71	hg38	H1-TRO	Embryo	Hi-C	GSE52457	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_70	hg38	H1-NPC	Embryo	Hi-C	GSE52457	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_69	hg38	H1-MSC	Connective tissue	Hi-C	GSE52457	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_68	hg38	H1-MES	Embryo	Hi-C	GSE52457	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_427	hg38	H1-hESC MicroC	Embryo	Micro-C	4DNEXQMEU2O4	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_67	hg38	H1-ESC	Embryo	Hi-C	GSE56869	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_65	hg38	H1-ESC	Embryo	Hi-C	GSE52457	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_66	hg38	H1-ESC	Embryo	Hi-C	GSE43070	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_300	hg38	H KA-507202	Blood	Hi-C	WASHU	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_299	hg38	H KA-275786	Blood	Hi-C	WASHU	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_64	hg38	Granta	Blood	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_450	hg38	GM12878-Nutlin Merged MicroC	Blood	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_449	hg38	GM12878-Control Merged MicroC	Blood	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_63	hg38	GM12878	Blood	Hi-C	GSE63525	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_62	hg38	GM06990	Blood	Hi-C	GSE18199	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_61	hg38	Glioblastoma G583	Brain	Hi-C	EGAS00001003493	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_60	hg38	Glioblastoma G567	Brain	Hi-C	EGAS00001003493	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_59	hg38	Glioblastoma G523	Brain	Hi-C	EGAS00001003493	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_298	hg38	GB238	Brain	Hi-C	GSE81879	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_297	hg38	GB183	Brain	Hi-C	GSE81879	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_296	hg38	GB182	Brain	Hi-C	GSE81879	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_295	hg38	GB180	Brain	Hi-C	GSE81879	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_294	hg38	GB176	Brain	Hi-C	GSE81879	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_58	hg38	Gar15-13 Vehicle	Breast	Hi-C	GSE171074	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_57	hg38	Gar15-13 Decitabine	Breast	Hi-C	GSE171074	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_56	hg38	G-401	Kidney	Hi-C	GSE105235	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_293	hg38	FY1199	Blood	Hi-C	GSE141226	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_55	hg38	ETP-ALL4	Blood	Hi-C	GSE115896	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_54	hg38	ETP-ALL3	Blood	Hi-C	GSE115896	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_53	hg38	ETP-ALL2	Blood	Hi-C	GSE115896	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_52	hg38	ETP-ALL1	Blood	Hi-C	GSE115896	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_51	hg38	Erythroid Progenitor	Blood	Hi-C	GSE107148	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_47	hg38	DU4475	Prostate	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_45	hg38	DU145	Prostate	Hi-C	GSE172099	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_46	hg38	DU145	Prostate	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_412	hg38	DTB-265-PRO	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_411	hg38	DTB-259-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_410	hg38	DTB-222-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_409	hg38	DTB-218-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_408	hg38	DTB-206-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_407	hg38	DTB-183-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_406	hg38	DTB-176-PRO	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_405	hg38	DTB-176-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_404	hg38	DTB-173-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_403	hg38	DTB-172-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_402	hg38	DTB-170-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_401	hg38	DTB-167-PRO	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_400	hg38	DTB-167-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_399	hg38	DTB-156-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_398	hg38	DTB-149-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_397	hg38	DTB-148-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_396	hg38	DTB-146-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_395	hg38	DTB-143-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_394	hg38	DTB-141-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_393	hg38	DTB-140-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_392	hg38	DTB-138-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_391	hg38	DTB-135-PRO	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_390	hg38	DTB-135-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_389	hg38	DTB-130-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_388	hg38	DTB-129-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_387	hg38	DTB-128-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_386	hg38	DTB-127-PRO	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_385	hg38	DTB-127-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_384	hg38	DTB-126-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_383	hg38	DTB-125-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_382	hg38	DTB-124-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_381	hg38	DTB-119-PRO	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_380	hg38	DTB-111-PRO	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_379	hg38	DTB-110-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_378	hg38	DTB-104-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_377	hg38	DTB-101-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_376	hg38	DTB-098-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_375	hg38	DTB-097-PRO	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_374	hg38	DTB-097-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_373	hg38	DTB-092-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_372	hg38	DTB-091-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_371	hg38	DTB-090-PRO	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_370	hg38	DTB-090-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_369	hg38	DTB-085-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_368	hg38	DTB-083-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_367	hg38	DTB-080-PRO	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_366	hg38	DTB-080-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_365	hg38	DTB-077-PRO	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_364	hg38	DTB-074-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_363	hg38	DTB-071-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_362	hg38	DTB-069-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_361	hg38	DTB-064-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_360	hg38	DTB-063-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_359	hg38	DTB-061-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_358	hg38	DTB-060-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_357	hg38	DTB-059-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_356	hg38	DTB-055-PRO2	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_355	hg38	DTB-053-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_354	hg38	DTB-044-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_353	hg38	DTB-040-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_352	hg38	DTB-037-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_351	hg38	DTB-036-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_350	hg38	DTB-035-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_349	hg38	DTB-034-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_348	hg38	DTB-032-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_347	hg38	DTB-030-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_346	hg38	DTB-022-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_345	hg38	DTB-021-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_344	hg38	DTB-019-PRO	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_343	hg38	DTB-019-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_342	hg38	DTB-011-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_341	hg38	DTB-009-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_340	hg38	DTB-008-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_339	hg38	DTB-005-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_338	hg38	DTB-004-BL	Prostate	Hi-C	GSE249494	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_44	hg38	DLPFC	Brain	Hi-C	ENCSR538WAP	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_443	hg38	DLD-1 WT	Colon	Hi-C	GSE266745	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_292	hg38	DLD-1	Colon	Hi-C	GSE120166	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_291	hg38	DLBCL	Blood	Hi-C	E-MTAB-5875	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_43	hg38	DKO	Colon	Hi-C	GSE182105	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_42	hg38	DIPG-XIII	Brain	Hi-C	GSE162976	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_290	hg38	DIPG-3810	Brain	Hi-C	GSE162976	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_41	hg38	DIPG-007	Brain	Hi-C	GSE162976	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_289	hg38	DD1618	Blood	Hi-C	GSE81879	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_40	hg38	CUTLL1 THZ1	Blood	Hi-C	GSE115896	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_39	hg38	CUTLL1 gSI	Blood	Hi-C	GSE115896	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_38	hg38	CUTLL1 DMSO	Blood	Hi-C	GSE115896	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_37	hg38	Cortex DLPFC	Brain	Hi-C	GSE87112	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_36	hg38	Clone27k mitotic	Cervix	Hi-C	GSE119825	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_35	hg38	Clone27k async	Cervix	Hi-C	GSE119825	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_34	hg38	Clone27b mitotic	Cervix	Hi-C	GSE119825	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_33	hg38	Clone27b async	Cervix	Hi-C	GSE119825	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_32	hg38	Clone26a mitotic	Cervix	Hi-C	GSE119825	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_31	hg38	Clone26a async	Cervix	Hi-C	GSE119825	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_634	hg38	CIN-612 9E HPV31 rep2	Cervix	Hi-C	GSE294037	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_633	hg38	CIN-612 9E HPV31 rep1	Cervix	Hi-C	GSE294037	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_288	hg38	CHP-212	Brain	Hi-C	PRJNA622577	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_30	hg38	CESS	Blood	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_29	hg38	CD8 positive	Blood	Hi-C	GSE237414	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_28	hg38	CD4 unstim	Blood	Hi-C	GSE138767	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_27	hg38	CD4 4hr stim	Blood	Hi-C	GSE138767	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_26	hg38	CD4 24hr stim	Blood	Hi-C	GSE138767	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_25	hg38	CD4 20min stim	Blood	Hi-C	GSE138767	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_24	hg38	CD4 1hr stim	Blood	Hi-C	GSE138767	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_23	hg38	CCRF-CEM	Blood	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_22	hg38	CBS-KO-VP-HOTTIP	Blood	Hi-C	GSE114981	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_21	hg38	CBS-KO	Blood	Hi-C	GSE114981	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_20	hg38	CB CD34 LMNB1 1	Blood	Hi-C	GSE174533	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_19	hg38	CB CD34 control 2	Blood	Hi-C	GSE174533	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_18	hg38	CB CD34 control 1	Blood	Hi-C	GSE174533	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_17	hg38	Capan-1	Pancreas	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_16	hg38	Caov-3	Ovary	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_15	hg38	Caki-2	Kidney	Hi-C	GSE105465	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_287	hg38	Caco-2	Colon	Hi-C	GSE120166	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_286	hg38	C4-2B	Prostate	Hi-C	GSE118629	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_14	hg38	BxPC-3 Lib3	Pancreas	Hi-C	GSE185069	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_13	hg38	BxPC-3 Lib2	Pancreas	Hi-C	GSE185069	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_12	hg38	BxPC-3 Lib1	Pancreas	Hi-C	GSE185069	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_11	hg38	BT-549	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_285	hg38	BT-474	Breast	Hi-C	GSE109229	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_10	hg38	BT-20	Breast	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_284	hg38	BRD3462	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_283	hg38	BRD3412	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_282	hg38	BRD3378	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_281	hg38	BRD3187	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_280	hg38	BRD3179	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_279	hg38	BRD3162	Colon	Hi-C	GSE133928	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_278	hg38	BLaER	Blood	Hi-C	GSE141226	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_277	hg38	Bladder Tumor T5	Bladder	Hi-C	GSE148079	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_276	hg38	Bladder Tumor T4	Bladder	Hi-C	GSE148079	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_275	hg38	Bladder Tumor T3	Bladder	Hi-C	GSE148079	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_274	hg38	Bladder Tumor T2	Bladder	Hi-C	GSE148079	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_273	hg38	Bladder Tumor T1	Bladder	Hi-C	GSE148079	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_9	hg38	Bladder	Bladder	Hi-C	GSE87112	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_8	hg38	B-cells	Blood	Hi-C	GSE168470	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_7	hg38	Astrocyte Cerebellum	Brain	Hi-C	GSE105194	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_6	hg38	Adrenal Gland	Adrenal gland	Hi-C	GSE87112	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_272	hg38	AA86	Brain	Hi-C	GSE81879	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_5	hg38	A2058	Skin	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_448	hg38	A-549-Nutlin Merged MicroC	Lung	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_447	hg38	A-549-Control Merged MicroC	Lung	Micro-C	GSE278978	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_705	hg38	A-549 KO rep2	Lung	Hi-C	GSE168233	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_704	hg38	A-549 KO rep1	Lung	Hi-C	GSE168233	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_271	hg38	A-549	Lung	Hi-C	GSE92819	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_4	hg38	A-549	Lung	Hi-C	GSE105600	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_703	hg38	A-549 CT rep2	Lung	Hi-C	GSE168233	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_702	hg38	A-549 CT rep1	Lung	Hi-C	GSE168233	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_3	hg38	A-172	Brain	Hi-C	GSE147123	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_270	hg38	786-O	Kidney	Hi-C	GSE99051	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_269	hg38	786-M1A	Kidney	Hi-C	GSE99051	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_268	hg38	22Rv1	Prostate	Hi-C	GSE118514	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_2	hg38	007-DMSO	Brain	Hi-C	GSE162976	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_1	hg38	007-dBET	Brain	Hi-C	GSE162976	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_0	hg38	007-BRD4	Brain	Hi-C	GSE162976	3D Genome Browser 2.0	tads3dgb	
+ucsc:tadsDixonIMR90	hg19	IMR90 fetal lung fibroblasts		Hi-C	GSE35156	Dixon et al. 2012	tadsDixon	
+ucsc:tadsDixonHESC	hg19	H1 human embryonic stem cells		Hi-C	GSE35156	Dixon et al. 2012	tadsDixon	
+ucsc:tadsDixonMESC	mm10	mouse embryonic stem cells		Hi-C	GSE35156	Dixon et al. 2012	tadsDixon	
+ucsc:tadsDixonCortex	mm10	mouse cortex		Hi-C	GSE35156	Dixon et al. 2012	tadsDixon	
+ucsc:tadsEncode_ENCSR799QDS	mm10	v-Abl transformed pro-B cells		Hi-C	ENCSR799QDS	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR407MXC	mm10	T-helper 2 cell		Hi-C	ENCSR407MXC	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR072ORZ	mm10	T-helper 17 cell		Hi-C	ENCSR072ORZ	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR858EVG	mm10	T-helper 1 cell		Hi-C	ENCSR858EVG	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR516LTA	mm10	regulatory T cell		Hi-C	ENCSR516LTA	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR080JTU	mm10	Patski		Hi-C	ENCSR080JTU	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR357JYI	mm10	mouse trophoblast stem cell		Hi-C	ENCSR357JYI	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR028GRK	mm10	mouse embryonic stem cell		Hi-C	ENCSR028GRK	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR471ZWB	mm10	mature B cell		Hi-C	ENCSR471ZWB	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR639NRL	mm10	left cerebral cortex		Hi-C	ENCSR639NRL	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR097DFP	mm10	heart		Hi-C	ENCSR097DFP	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR136LVP	mm10	gastrocnemius		Hi-C	ENCSR136LVP	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR051JZL	mm10	ES-E14		Hi-C	ENCSR051JZL	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR549VZT	mm10	CH12F3		Hi-C	ENCSR549VZT	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR005UON	mm10	CH12.LX		Hi-C	ENCSR005UON	ENCODE contact domains	tadsEncode	
+ucsc:tadsEncode_ENCSR820CZQ	mm10	adrenal gland		Hi-C	ENCSR820CZQ	ENCODE contact domains	tadsEncode	
+ucsc:tads3dgb_713	mm10	XEN R2	Embryo	Hi-C	GSE213645	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_712	mm10	XEN R1	Embryo	Hi-C	GSE213645	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_715	mm10	TSC R2	Embryo	Hi-C	GSE213645	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_714	mm10	TSC R1	Embryo	Hi-C	GSE213645	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_621	mm10	Thymus Treg WT	Thymus	Hi-C	GSE301663	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_622	mm10	Thymus Treg KO	Thymus	Hi-C	GSE301663	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_446	mm10	SSBP3 dTAGV1 MicroC	Blood	Micro-C	GSE288004	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_445	mm10	SSBP3 DMSO MicroC	Blood	Micro-C	GSE288004	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_631	mm10	Spleen WT	Blood	Hi-C	GSE302478	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_632	mm10	Spleen KO	Blood	Hi-C	GSE302478	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_680	mm10	RA rep2	Embryo	Hi-C	GSE215449	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_679	mm10	RA rep1	Embryo	Hi-C	GSE215449	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_429	mm10	mESC WT MicroC	Embryo	Micro-C	GSE130275	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_674	mm10	mESC rep2	Embryo	Hi-C	GSE215449	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_673	mm10	mESC rep1	Embryo	Hi-C	GSE215449	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_432	mm10	mESC NELFB dTAB T0 MicroC	Embryo	Micro-C	GSE206131	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_418	mm10	mESC	Embryo	Hi-C	GSE35156	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_678	mm10	EPSC rep2	Embryo	Hi-C	GSE215449	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_677	mm10	EPSC rep1	Embryo	Hi-C	GSE215449	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_645	mm10	EBKO DNs All	Thymus	Hi-C	GSE296309	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_424	mm10	CH12-LX	Blood	Hi-C	GSE63525	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_626	mm10	6KO sh1A rep2	Embryo	Hi-C	GSE286893	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_625	mm10	6KO sh1A rep1	Embryo	Hi-C	GSE286893	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_630	mm10	6KO sh1A DS rep2	Embryo	Hi-C	GSE286893	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_629	mm10	6KO sh1A DS rep1	Embryo	Hi-C	GSE286893	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_623	mm10	6KO scr rep1	Embryo	Hi-C	GSE286893	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_628	mm10	6KO scr DS rep2	Embryo	Hi-C	GSE286893	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_627	mm10	6KO scr DS rep1	Embryo	Hi-C	GSE286893	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_676	mm10	2i rep2	Embryo	Hi-C	GSE215449	3D Genome Browser 2.0	tads3dgb	
+ucsc:tads3dgb_675	mm10	2i rep1	Embryo	Hi-C	GSE215449	3D Genome Browser 2.0	tads3dgb	
+ENCFF437EBV	hg19	T47D		Hi-C	ENCSR549MGQ	ENCODE TADs (BED)		
+ENCFF067UVH	hg38	SK-MEL-5		Hi-C	ENCSR312KHQ	ENCODE TADs (BED)		
+ENCFF603GAT	hg38	SK-N-MC		Hi-C	ENCSR834DXR	ENCODE TADs (BED)		
+ENCFF654ZID	hg38	RPMI7951		Hi-C	ENCSR862OGI	ENCODE TADs (BED)		
+ENCFF716CFF	hg38	A549		Hi-C	ENCSR444WCZ	ENCODE TADs (BED)		
+ENCFF822VBC	hg38	NCI-H460		Hi-C	ENCSR489OCU	ENCODE TADs (BED)		
+ENCFF588KUZ	hg19	Caki2		Hi-C	ENCSR401TBQ	ENCODE TADs (BED)		
+ENCFF336WPU	hg19	A549		Hi-C	ENCSR444WCZ	ENCODE TADs (BED)		
+ENCFF310FEU	hg19	SK-N-MC		Hi-C	ENCSR834DXR	ENCODE TADs (BED)		
+ENCFF032FMN	hg19	G401		Hi-C	ENCSR079VIJ	ENCODE TADs (BED)		
+ENCFF879NDS	hg19	endothelial cell of hepatic sinusoid		Hi-C	ENCSR982KWR	ENCODE TADs (BED)		
+ENCFF477VVJ	hg19	ACHN		Hi-C	ENCSR343VKT	ENCODE TADs (BED)		
+ENCFF444XGA	hg19	astrocyte of the spinal cord		Hi-C	ENCSR974LXZ	ENCODE TADs (BED)		
+ENCFF907GFP	hg19	brain pericyte		Hi-C	ENCSR323QIP	ENCODE TADs (BED)		
+ENCFF139JCA	hg38	LNCaP clone FGC		Hi-C	ENCSR346DCU	ENCODE TADs (BED)		
+ENCFF241RXN	hg38	G401		Hi-C	ENCSR079VIJ	ENCODE TADs (BED)		
+ENCFF302WDA	hg38	Caki2		Hi-C	ENCSR401TBQ	ENCODE TADs (BED)		
+ENCFF701HCM	hg19	RPMI7951		Hi-C	ENCSR862OGI	ENCODE TADs (BED)		
+ENCFF784LMI	hg19	SK-MEL-5		Hi-C	ENCSR312KHQ	ENCODE TADs (BED)		
+ENCFF938WXQ	hg19	LNCaP clone FGC		Hi-C	ENCSR346DCU	ENCODE TADs (BED)		
+ENCFF471EYL	hg19	Panc1		Hi-C	ENCSR440CTR	ENCODE TADs (BED)		
+ENCFF451MCF	hg19	NCI-H460		Hi-C	ENCSR489OCU	ENCODE TADs (BED)		
+ENCFF306YQN	hg19	astrocyte of the cerebellum		Hi-C	ENCSR011GNI	ENCODE TADs (BED)		
+ENCFF633ORE	hg19	endometrial microvascular endothelial cells		Hi-C	ENCSR551IPY	ENCODE TADs (BED)		
+ENCFF569KNS	hg19	DLD1		Hi-C	ENCSR213DHH	ENCODE TADs (BED)		
+ENCFF373MCF	hg19	brain microvascular endothelial cell		Hi-C	ENCSR507AHE	ENCODE TADs (BED)		
+ENCFF796ORT	hg38	Panc1		Hi-C	ENCSR440CTR	ENCODE TADs (BED)		
+ENCFF183RCR	hg38	T47D		Hi-C	ENCSR549MGQ	ENCODE TADs (BED)		
+ENCFF296RLZ	hg38	SJCRH30		Hi-C	ENCSR998ZSP	ENCODE TADs (BED)		
+ENCFF931RKD	hg19	SJCRH30		Hi-C	ENCSR998ZSP	ENCODE TADs (BED)		
+rao2014:GM12878	hg19	GM12878		Hi-C	GSE63525	Rao et al. 2014 contact domains		https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63525/suppl/GSE63525_GM12878_primary+replicate_Arrowhead_domainlist.txt.gz
+rao2014:HMEC	hg19	HMEC		Hi-C	GSE63525	Rao et al. 2014 contact domains		https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63525/suppl/GSE63525_HMEC_Arrowhead_domainlist.txt.gz
+rao2014:HUVEC	hg19	HUVEC		Hi-C	GSE63525	Rao et al. 2014 contact domains		https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63525/suppl/GSE63525_HUVEC_Arrowhead_domainlist.txt.gz
+rao2014:HeLa	hg19	HeLa		Hi-C	GSE63525	Rao et al. 2014 contact domains		https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63525/suppl/GSE63525_HeLa_Arrowhead_domainlist.txt.gz
+rao2014:IMR90	hg19	IMR90		Hi-C	GSE63525	Rao et al. 2014 contact domains		https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63525/suppl/GSE63525_IMR90_Arrowhead_domainlist.txt.gz
+rao2014:K562	hg19	K562		Hi-C	GSE63525	Rao et al. 2014 contact domains		https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63525/suppl/GSE63525_K562_Arrowhead_domainlist.txt.gz
+rao2014:KBM7	hg19	KBM7		Hi-C	GSE63525	Rao et al. 2014 contact domains		https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63525/suppl/GSE63525_KBM7_Arrowhead_domainlist.txt.gz
+rao2014:NHEK	hg19	NHEK		Hi-C	GSE63525	Rao et al. 2014 contact domains		https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63525/suppl/GSE63525_NHEK_Arrowhead_domainlist.txt.gz
+rao2014:CH12-LX	mm9	CH12-LX		Hi-C	GSE63525	Rao et al. 2014 contact domains		https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63525/suppl/GSE63525_CH12-LX_Arrowhead_domainlist.txt.gz
+tadmap:consensus	hg38	consensus across cell types		Hi-C	doi:10.1101/2021.10.28.466333	TAD Map (Singh and Berger)		https://cb.csail.mit.edu/tadmap/TADMap_scaffold_hs.bed
+tadmap:consensus	mm10	consensus across cell types		Hi-C	doi:10.1101/2021.10.28.466333	TAD Map (Singh and Berger)		https://cb.csail.mit.edu/tadmap/TADMap_scaffold_mm.bed

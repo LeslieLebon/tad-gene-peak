@@ -1,0 +1,164 @@
+#' Build UCSC Genome Browser links
+#'
+#' The link opens a region with the selected public tracks displayed. It holds
+#' only coordinates, highlighted regions and the names of public tracks: no user
+#' file is sent to UCSC. Opening a link hides the other tracks of the current
+#' UCSC session.
+#'
+#' @param regions A `data.frame` with columns `chr`, `start` and `end`
+#'   (1-based).
+#' @param genome Genome assembly.
+#' @param highlight Optional `data.frame` like `regions`, with one region to
+#'   highlight per row.
+#' @param tracks List of public tracks, as returned in the `ucscTracks` element
+#'   of [linkTADGenePeak()].
+#' @return A character vector of URLs.
+#' @export
+#' @examples
+#' ucscLink(data.frame(chr = "chr17", start = 7600000, end = 7800000), "hg38")
+ucscLink <- function(regions, genome, highlight = NULL, tracks = list()) {
+    check_genome(genome)
+    enc <- function(x) vapply(x, URLencode, "", reserved = TRUE,
+        USE.NAMES = FALSE)
+    chrom <- function(x) {
+        ifelse(grepl("^chr", x), x, paste0("chr", sub("^MT$", "M", x)))
+    }
+    span <- function(df) {
+        num <- function(x) format(x, scientific = FALSE, trim = TRUE)
+        paste0(chrom(df$chr), ":", num(df$start), "-", num(df$end))
+    }
+    url <- paste0("https://genome.ucsc.edu/cgi-bin/hgTracks?db=", genome,
+        "&position=", enc(span(regions)), "&hideTracks=1")
+    native <- unique(c("knownGene", unlist(lapply(tracks, `[[`, "tracks"))))
+    # Subtracks (parent_child) are off by default and need "_sel=1".
+    settings <- paste0(native, "=pack")
+    sub <- unlist(lapply(tracks, function(x) x$tracks[-1]))
+    if (length(sub)) {
+        settings <- c(settings, "tads=show", paste0(sub, "_sel=1"))
+    }
+    url <- paste0(url, "&", paste(settings, collapse = "&"))
+    if (!is.null(highlight)) {
+        url <- paste0(url, "&highlight=", enc(paste0(genome, ".",
+            span(highlight), "#fff3b0")))
+    }
+    custom <- unlist(lapply(tracks, `[[`, "custom"))
+    if (length(custom)) {
+        url <- paste0(url, "&hgct_customText=",
+            enc(paste(custom, collapse = "\n")))
+    }
+    url
+}
+
+#' Write the results
+#'
+#' Writes the tables as TSV files and, if the genome is known, a web page with a
+#' UCSC link for each TAD and each link. The page and the tables stay on the
+#' user's computer.
+#'
+#' @param res Result of [linkTADGenePeak()].
+#' @param prefix Prefix of the output files.
+#' @param maxRows Maximum number of rows of each table in the web page. The TSV
+#'   files are always complete.
+#' @return The paths of the files, invisibly.
+#' @export
+#' @examples
+#' ex <- function(f) system.file("extdata", f, package = "TADGenePeak")
+#' res <- linkTADGenePeak(ex("tads.bed"), ex("genes.gtf"), ex("dar.csv"),
+#'     genome = "hg38")
+#' writeResults(res, file.path(tempdir(), "demo"))
+writeResults <- function(res, prefix, maxRows = 1000L) {
+    files <- character()
+    for (part in intersect(c("links", "tads", "stats"), names(res))) {
+        file <- paste0(prefix, "_", part, ".tsv")
+        write.table(res[[part]], file, sep = "\t", quote = FALSE,
+            row.names = FALSE)
+        files <- c(files, file)
+    }
+    if (is.null(res$genome)) {
+        message("No web page: give `genome` to get UCSC links.")
+    } else {
+        file <- paste0(prefix, "_report.html")
+        writeLines(report_html(res, maxRows), file, useBytes = TRUE)
+        files <- c(files, file)
+    }
+    message("Written: ", paste(files, collapse = ", "))
+    invisible(files)
+}
+
+html_escape <- function(x) {
+    x <- gsub("&", "&amp;", as.character(x), fixed = TRUE)
+    x <- gsub("<", "&lt;", x, fixed = TRUE)
+    x <- gsub(">", "&gt;", x, fixed = TRUE)
+    gsub("\"", "&quot;", x, fixed = TRUE)
+}
+
+html_table <- function(df, url) {
+    cells <- vapply(df, function(x) {
+        if (is.numeric(x)) x <- format(x, big.mark = ",", trim = TRUE,
+            scientific = FALSE, digits = 3)
+        paste0("<td>", html_escape(x), "</td>")
+    }, character(nrow(df)))
+    cells <- matrix(cells, nrow = nrow(df))
+    link <- paste0("<td><a target=\"_blank\" rel=\"noopener\" href=\"",
+        html_escape(url), "\">UCSC</a></td>")
+    rows <- paste0("<tr>", link, apply(cells, 1, paste, collapse = ""), "</tr>")
+    c("<table><thead><tr><th>View</th>",
+        paste0("<th>", html_escape(names(df)), "</th>", collapse = ""),
+        "</tr></thead><tbody>", rows, "</tbody></table>")
+}
+
+# Region with a 5% margin on each side.
+with_margin <- function(chr, start, end) {
+    pad <- ceiling((end - start) * 0.05) + 500
+    data.frame(chr = chr, start = pmax(1, start - pad), end = end + pad)
+}
+
+report_html <- function(res, max_rows) {
+    section <- function(title, df, columns, region, highlight) {
+        shown <- utils::head(df, max_rows)
+        note <- paste0("<p>", nrow(shown), " of ", nrow(df), " rows shown.</p>")
+        if (!nrow(shown)) return(c(paste0("<h2>", title, "</h2>"), note))
+        url <- ucscLink(region(shown), res$genome, highlight(shown),
+            res$ucscTracks)
+        c(paste0("<h2>", title, "</h2>"), note,
+            html_table(shown[intersect(columns, names(shown))], url))
+    }
+    # TADs with genes and peaks; those with differential genes come first.
+    tads <- res$tads[res$tads$n_genes > 0 & res$tads$n_peaks > 0, ]
+    links <- res$links
+    if (!is.null(tads$deg_status)) {
+        tads <- tads[order(tads$deg_status == "none"), ]
+        links <- links[order(links$gene_status == "none", links$gene_rank,
+            abs(links$distance_to_tss)), ]
+    } else {
+        links <- links[order(links$gene_rank, abs(links$distance_to_tss)), ]
+    }
+    tad_region <- function(d) {
+        data.frame(chr = d$chr, start = d$tad_start, end = d$tad_end)
+    }
+    hidden <- if (!length(res$ucscTracks)) {
+        "<p>No public track was selected: UCSC shows the genes only.</p>"
+    }
+    c("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">",
+        "<title>TAD-gene-peak links</title><style>",
+        "body{font:14px sans-serif;margin:2em}table{border-collapse:collapse}",
+        "td,th{border-bottom:1px solid #ddd;padding:4px 8px;text-align:left;",
+        "max-width:320px;overflow-wrap:anywhere}thead{background:#f3f3f3}",
+        "</style></head><body>",
+        paste0("<h1>TAD-gene-peak links (", res$genome, ")</h1>"),
+        "<p>Links open the UCSC Genome Browser. The TAD (first table) or the",
+        "peak (second table) is highlighted. Links hold coordinates and public",
+        "track names only.</p>", hidden,
+        section("TADs with genes and peaks", tads,
+            c("tad_id", "n_genes", "n_peaks", "deg_status", "up_genes",
+                "down_genes", "genes"),
+            function(d) with_margin(d$chr, d$tad_start, d$tad_end), tad_region),
+        section("Gene-peak links", links,
+            c("gene_name", "peak_id", "distance_to_tss", "gene_rank",
+                "gene_status", "tad_id"),
+            function(d) with_margin(d$chr, pmin(d$tss, d$peak_start),
+                pmax(d$tss, d$peak_end)),
+            function(d) data.frame(chr = d$chr, start = d$peak_start,
+                end = d$peak_end)),
+        "</body></html>")
+}
