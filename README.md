@@ -3,7 +3,7 @@
 Which genes could a ChIP-seq or ATAC-seq peak regulate? The nearest gene is not always the right one. TADGenePeak is a small R package that links **TADs, genes and peaks**: a peak and a gene are linked when they sit in the same topologically associating domain (TAD). Use it to assign peaks, enhancers or differentially accessible regions (DARs) to candidate target genes with Hi-C domains, beyond nearest-gene peak annotation.
 
 - **Bring your own files, or pick public ones.** 674 TAD sets (human and mouse), ENCODE ChIP-seq, ATAC-seq and DNase-seq peaks, TCGA ATAC-seq peaks and GENCODE genes, all already processed.
-- **See each result in UCSC.** The report has one link per TAD and per gene-peak pair, with the public tracks you picked already displayed.
+- **See each result in UCSC.** The report has one link per TAD and per gene-peak pair, with the public tracks you picked already displayed (for ENCODE peaks, the signal too).
 - **Test the link with differential genes.** A permutation test accounts for the fact that TADs with many genes hit everything more often.
 
 ![rs6983267, POU5F1B and MYC in the same TAD](man/figures/myc_example.png)

@@ -284,15 +284,54 @@ get_encode <- function(id, genome) {
     gr
 }
 
-# UCSC reads bigBed files directly from ENCODE: find the one made from this BED.
+# UCSC reads bigBed and bigWig files directly from ENCODE: find the bigBed made
+# from this BED and, for peaks, the signal they were called on.
 encode_track <- function(id, info, label) {
+    line <- function(type, name, text, options, url) {
+        paste0("track type=", type, " name=\"", label, " ", name,
+            "\" description=\"ENCODE ", text, "\" ", options,
+            " bigDataUrl=", url)
+    }
+    lines <- character()
+    if (grepl("peaks$", info$output_type)) {
+        signal <- encode_signal(info)
+        if (!is.null(signal)) {
+            lines <- line("bigWig", "signal", paste(signal$id, label,
+                signal$type), "visibility=full autoScale=on color=0,90,160",
+                signal$url)
+        }
+    }
     big <- encode_table(c("type=File", "status=released", "file_format=bigBed",
         query_item("assembly", info$assembly),
         query_item("derived_from", paste0("/files/", id, "/")),
         "field=accession", "field=cloud_metadata.url"))
-    if (!nrow(big)) return(NULL)
-    type <- if (grepl("narrowPeak", info$file_type)) "bigNarrowPeak" else "bigBed"
-    list(custom = paste0("track type=", type, " name=\"", label, " ", id,
-        "\" description=\"ENCODE ", id, " ", label, " ", info$output_type,
-        "\" visibility=pack bigDataUrl=", big[[2]][1]))
+    if (nrow(big)) {
+        narrow <- grepl("narrowPeak", info$file_type)
+        lines <- c(lines, line(if (narrow) "bigNarrowPeak" else "bigBed", id,
+            paste(id, label, info$output_type), "visibility=pack",
+            big[[2]][1]))
+    }
+    if (length(lines)) list(custom = lines)
+}
+
+# Signal file from the same analysis and, if possible, the same replicates.
+encode_signal <- function(info) {
+    analysis <- unlist(info$analyses)
+    analysis <- grep("^/analyses/", analysis, value = TRUE)
+    if (!length(analysis)) return(NULL)
+    files <- encode_table(c("type=File", "status=released",
+        "file_format=bigWig", query_item("assembly", info$assembly),
+        query_item("dataset", info$dataset),
+        query_item("analyses.@id", analysis[1]), "field=accession",
+        "field=output_type", "field=biological_replicates",
+        "field=cloud_metadata.url"))
+    if (!nrow(files)) return(NULL)
+    names(files) <- c("id", "type", "replicates", "url")
+    replicates <- lapply(strsplit(files$replicates, "[^0-9]+"), function(x) {
+        sort(as.integer(x[nzchar(x)]))
+    })
+    same <- vapply(replicates, identical, NA,
+        sort(as.integer(info$biological_replicates)))
+    files[order(!same, files$type != "fold change over control",
+        -lengths(replicates))[1], ]
 }
