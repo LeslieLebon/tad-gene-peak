@@ -131,3 +131,62 @@ test_that("the user can name their own tracks", {
     expect_match(html, "track name=\"DEG\"", fixed = TRUE)
     expect_error(run("dar.csv", trackNames = c(peak = "x")), "trackNames")
 })
+
+# A bigWig file with one block per call, uncompressed: chr1 (size `len`).
+write_bigwig <- function(start, end, value, len = 248956422) {
+    f <- tempfile(fileext = ".bw")
+    con <- file(f, "wb")
+    on.exit(close(con))
+    i <- function(...) writeBin(as.integer(c(...)), con, 4L, endian = "little")
+    s <- function(...) writeBin(as.integer(c(...)), con, 2L, endian = "little")
+    b <- function(...) writeBin(as.raw(c(...)), con)
+    size <- 24L + 12L * length(start)
+    data <- 64L + 32L + 4L + 12L # header, chromosome tree, node, one item
+    index <- data + 4L + size
+    b(0x26, 0xfc, 0x8f, 0x88)
+    s(4, 0)
+    i(64, 0, data, 0, index, 0)
+    s(0, 0)
+    i(0, 0, 0, 0, 0, 0, 0)
+    b(0x91, 0x8c, 0xca, 0x78)
+    i(1, 4, 8, 1, 0, 0, 0)
+    b(1, 0)
+    s(1)
+    writeBin(charToRaw("chr1"), con)
+    i(0, len, 1)
+    i(0, start[1], max(end), 0, 0)
+    b(1, 0)
+    s(length(start))
+    for (k in seq_along(start)) {
+        i(start[k], end[k])
+        writeBin(value[k], con, 4L, endian = "little")
+    }
+    b(0xe0, 0xac, 0x68, 0x24)
+    i(1, 1, 0, 0, start[1], 0, max(end), 0, 0, 1, 0)
+    b(1, 0)
+    s(1)
+    i(0, start[1], 0, max(end), data + 4L, 0, size, 0)
+    f
+}
+
+test_that("bigWig files are read, checked and shown on request", {
+    f <- write_bigwig(c(0, 1000, 5000), c(500, 1200, 6000), c(1, 7.5, 3))
+    bw <- TADGenePeak:::open_bigwig(f)
+    expect_equal(TADGenePeak:::bigwig_max(bw, "chr1", 1, 6000, 6),
+        c(1, 7.5, NA, NA, NA, 3))
+    expect_true(all(is.na(TADGenePeak:::bigwig_max(bw, "chr2", 1, 6000, 6))))
+    close(bw$con)
+    expect_error(TADGenePeak:::check_signal(f, "hg19"), "but on hg38")
+    link <- function(...) {
+        res <- run("dar.csv", genome = "hg38", ...)
+        out <- suppressMessages(writeResults(res, tempfile()))
+        URLdecode(paste(readLines(grep("html", out, value = TRUE)),
+            collapse = "\n"))
+    }
+    signal <- c("My ChIP" = f, Web = "https://e.org/x.bw")
+    shown <- link(signal = signal, showMine = TRUE)
+    expect_match(shown, "type=wiggle_0 name=\"My ChIP\"", fixed = TRUE)
+    hidden <- link(signal = signal, showMine = FALSE)
+    expect_false(grepl("My ChIP", hidden))
+    expect_match(hidden, "bigDataUrl=https://e.org/x.bw", fixed = TRUE)
+})

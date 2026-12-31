@@ -171,6 +171,11 @@ summarise_tads <- function(tads, tad_id, genes, gene_hits, peak_hits, status) {
 #' @param trackNames Names of your own tracks in UCSC, for example
 #'   `c(peaks = "p53 ChIP", deg = "KO vs WT", tads = "My Hi-C")`. Public tracks
 #'   keep their names.
+#' @param signal Your bigWig files, for example
+#'   `c("p53 ChIP" = "p53.bw", "Input" = "input.bw")`. A local file is not sent:
+#'   with `showMine`, only its signal in the region is written in the link, at a
+#'   low resolution. A web address (`https://...`) is given to UCSC, which reads
+#'   the file at full resolution.
 #' @return A list with `links` (one row per TAD-gene-peak trio), `tads` (one row
 #'   per TAD), `stats` (if `deg` is given, see [testTADs()]), `genome` and
 #'   `ucscTracks` (the public tracks to display in UCSC). With CTCF peaks, `tads`
@@ -187,9 +192,10 @@ linkTADGenePeak <- function(tads, genes, peaks, genome = NULL, deg = NULL,
                             geneType = NULL, merge = FALSE,
                             peakOverlap = FALSE, nPerm = 1000L, cell = NULL,
                             ctcf = NULL, showMine = NULL,
-                            trackNames = NULL) {
+                            trackNames = NULL, signal = NULL) {
     if (!is.null(genome)) check_genome(genome)
     trackNames <- track_names(trackNames)
+    signal <- check_signal(signal, genome)
     tads <- load_input(tads, genome, readRegions)
     if (is.character(genes) && !file.exists(genes) && is_public_id(genes)) {
         genes <- getPublicData(genes, check_genome(genome), geneType = geneType)
@@ -256,12 +262,23 @@ linkTADGenePeak <- function(tads, genes, peaks, genome = NULL, deg = NULL,
             tracks <- c(tracks[1:2], list(found$track), tracks[3])
         }
     }
-    res$own <- get_own(genome, genes, status, peaks, showMine)
+    res$own <- get_own(genome, genes, status, peaks, showMine,
+        if (!is.null(signal)) signal[!signal$web, ])
     res$trackNames <- trackNames
     res$publicTADs <- !is.null(metadata(tads)$id)
+    if (any(signal$web)) {
+        color <- rep_len(signal_colors, nrow(signal))
+        tracks <- c(tracks[1:2], list(list(custom = paste0(
+            "track type=bigWig name=\"", signal$name, "\" description=\"",
+            signal$name, "\" visibility=full autoScale=on color=", color,
+            " bigDataUrl=", signal$path)[signal$web])), tracks[-(1:2)])
+    }
     res$ucscTracks <- Filter(Negate(is.null), tracks)
     res
 }
+
+# Quotes and line breaks would end the name in the UCSC track line.
+clean_name <- function(x) trimws(gsub("[\"'[:space:][:cntrl:]]+", " ", x))
 
 # Default names of the user's tracks, replaced by those given.
 track_names <- function(x) {
@@ -270,8 +287,7 @@ track_names <- function(x) {
     if (is.null(names(x)) || !all(names(x) %in% names(names))) {
         stop("`trackNames` takes the names peaks, deg and tads.", call. = FALSE)
     }
-    # Quotes and line breaks would end the name in the UCSC track line.
-    x <- trimws(gsub("[\"'[:space:][:cntrl:]]+", " ", unlist(x)))
+    x <- clean_name(unlist(x))
     x <- x[!is.na(x) & nzchar(x)]
     names[names(x)] <- x
     if (anyDuplicated(names)) { # UCSC keeps one track per name
@@ -281,11 +297,13 @@ track_names <- function(x) {
 }
 
 # The user's peaks and differential genes, if they agree to show them in UCSC.
-get_own <- function(genome, genes, status, peaks, show = NULL) {
+get_own <- function(genome, genes, status, peaks, show = NULL, signal = NULL) {
     mine <- is.null(metadata(peaks)$id)
-    if (is.null(genome) || (!mine && is.null(status))) return(NULL)
+    files <- !is.null(signal) && nrow(signal) > 0
+    if (is.null(genome) || (!mine && is.null(status) && !files)) return(NULL)
     if (is.null(show)) {
         show <- ask(paste0("Show ", paste(c(if (mine) "your peaks",
+            if (files) "your signal",
             if (!is.null(status)) "the differential genes"), collapse = " and "),
             " in UCSC? Opening a link then sends those of the region to UCSC. ",
             "[y/N] "), default = FALSE)
@@ -294,6 +312,7 @@ get_own <- function(genome, genes, status, peaks, show = NULL) {
     table <- function(gr) data.frame(chr = as.character(seqnames(gr)),
         start = start(gr), end = end(gr))
     own <- list()
+    if (files) own$signal <- signal
     if (mine) {
         own$peaks <- table(peaks)
         score <- mcols(peaks)$score

@@ -20,7 +20,8 @@ linkTADGenePeak(
   cell = NULL,
   ctcf = NULL,
   showMine = NULL,
-  trackNames = NULL
+  trackNames = NULL,
+  signal = NULL
 )
 }
 \arguments{
@@ -64,6 +65,12 @@ UCSC. \code{TRUE}, \code{FALSE}, or \code{NULL} to be asked (in a script, \code{
 \item{trackNames}{Names of your own tracks in UCSC, for example
 \code{c(peaks = "p53 ChIP", deg = "KO vs WT", tads = "My Hi-C")}. Public tracks
 keep their names.}
+
+\item{signal}{Your bigWig files, for example
+\code{c("p53 ChIP" = "p53.bw", "Input" = "input.bw")}. A local file is not sent:
+with \code{showMine}, only its signal in the region is written in the link, at a
+low resolution. A web address (\verb{https://...}) is given to UCSC, which reads
+the file at full resolution.}
 }
 \value{
 A list with \code{links} (one row per TAD-gene-peak trio), \code{tads} (one row

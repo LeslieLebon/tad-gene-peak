@@ -34,6 +34,8 @@ args <- parse_args(OptionParser(
         make_option("--peaks-name", help = "Name of your peak track in UCSC"),
         make_option("--deg-name", help = "Name of your DEG track in UCSC"),
         make_option("--tads-name", help = "Name of your TAD track in UCSC"),
+        make_option("--signal", help = paste("Your bigWig files, for example",
+            "\"WT=wt.bw,KO=https://site.org/ko.bw\"")),
         make_option("--permutations", type = "integer", default = 1000,
             help = "Number of permutations for the DEG test [%default]"),
         make_option("--seed", type = "integer", default = 1,
@@ -67,6 +69,12 @@ for (name in c("tads", "genes", "peaks")) {
 choice <- function(name) switch(args[[name]], yes = TRUE, no = FALSE,
     ask = NULL, stop("--", name, " takes yes, no or ask", call. = FALSE))
 options(TADGenePeak.terminal = isatty(stdin()))
+signal <- if (!is.null(args$signal)) {
+    files <- strsplit(args$signal, ",")[[1]]
+    named <- grepl("^[^=/]+=", files)
+    stats::setNames(ifelse(named, sub("^[^=/]+=", "", files), files),
+        ifelse(named, sub("=.*", "", files), ""))
+}
 set.seed(args$seed)
 res <- linkTADGenePeak(args$tads, args$genes, args$peaks,
     genome = args$genome, deg = args$deg, maxPadj = args$padj,
@@ -78,5 +86,5 @@ res <- linkTADGenePeak(args$tads, args$genes, args$peaks,
     nPerm = args$permutations, cell = args$cell, ctcf = choice("ctcf"),
     showMine = choice("show-mine"), trackNames = unlist(list(
         peaks = args[["peaks-name"]], deg = args[["deg-name"]],
-        tads = args[["tads-name"]])))
+        tads = args[["tads-name"]])), signal = signal)
 writeResults(res, args$out)

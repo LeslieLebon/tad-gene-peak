@@ -27,9 +27,7 @@ ucscLink <- function(regions, genome, highlight = NULL, tracks = list(),
     check_genome(genome)
     enc <- function(x) vapply(x, URLencode, "", reserved = TRUE,
         USE.NAMES = FALSE)
-    chrom <- function(x) {
-        ifelse(grepl("^chr", x), x, paste0("chr", sub("^MT$", "M", x)))
-    }
+    chrom <- ucsc_chrom
     span <- function(df) {
         num <- function(x) format(x, scientific = FALSE, trim = TRUE)
         paste0(chrom(df$chr), ":", num(df$start), "-", num(df$end))
@@ -113,10 +111,12 @@ tad_arcs <- function(res, region, rows, max = 10L) {
 # peaks in each region. Web servers refuse links above about 8,000 characters, so
 # the best peaks are kept when there are too many.
 own_tracks <- function(own, region, names = track_names(NULL), maxGenes = 20L,
-                       maxPeaks = 80L) {
+                       maxPeaks = 80L, bins = 300L) {
     if (is.null(own)) return(NULL)
-    chrom <- function(x) ifelse(grepl("^chr", x), x,
-        paste0("chr", sub("^MT$", "M", x)))
+    signal <- if (!is.null(own$signal)) {
+        signal_tracks(own$signal, region, min(150L, bins %/% nrow(own$signal)))
+    }
+    chrom <- ucsc_chrom
     num <- function(v) format(v, scientific = FALSE, trim = TRUE)
     hits <- function(x) {
         if (is.null(x)) return(vector("list", nrow(region)))
@@ -154,8 +154,13 @@ own_tracks <- function(own, region, names = track_names(NULL), maxGenes = 20L,
                 "\" visibility=dense color=0,110,50"),
                 paste(chrom(x$chr), num(x$start - 1), num(x$end)))
         }
+        if (length(signal)) text <- c(text, signal[i])
         paste(text, collapse = "\n")
     }, "")
+}
+
+ucsc_chrom <- function(x) {
+    ifelse(grepl("^chr", x), x, paste0("chr", sub("^MT$", "M", x)))
 }
 
 #' Write the results
@@ -238,9 +243,14 @@ report_html <- function(res, max_rows) {
         shown <- utils::head(df, max_rows)
         note <- paste0("<p>", nrow(shown), " of ", nrow(df), " rows shown.</p>")
         if (!nrow(shown)) return(c(paste0("<h2>", title, "</h2>"), note))
-        url <- ucscLink(region(shown), res$genome, highlight(shown),
-            res$ucscTracks, arcs(shown), arc_title,
-            own_tracks(res$own, region(shown), names))
+        link <- function(d, k = 1) ucscLink(region(d), res$genome, highlight(d),
+            res$ucscTracks, arcs(d), arc_title, own_tracks(res$own, region(d),
+                names, 20 %/% k, 80 %/% k, 300 %/% k))
+        url <- link(shown)
+        for (k in c(2, 4)) { # shorten the links that are too long
+            long <- nchar(url) > 7800
+            if (any(long)) url[long] <- link(shown[long, ], k)
+        }
         c(paste0("<h2>", title, "</h2>"), note,
             html_table(shown[intersect(columns, names(shown))], url))
     }
@@ -277,7 +287,7 @@ report_html <- function(res, max_rows) {
                 "Your own peaks and differential genes are not displayed: use",
                 "<code>showMine = TRUE</code> to see them.</p>")
         } else {
-            c("<p>Your peaks (green) and differential genes (up in red, down in",
+            c("<p>Your peaks (green), signal and differential genes (up in red, down in",
                 "blue) are in the links: opening one sends those of the region",
                 "to UCSC.</p>")
         },
