@@ -30,11 +30,16 @@ ucscLink <- function(regions, genome, highlight = NULL, tracks = list()) {
     url <- paste0("https://genome.ucsc.edu/cgi-bin/hgTracks?db=", genome,
         "&position=", enc(span(regions)))
     native <- unique(c("knownGene", unlist(lapply(tracks, `[[`, "tracks"))))
-    # Subtracks (parent_child) are off by default and need "_sel=1".
+    # A selected subtrack needs "_sel=1"; "_hideKids=1" on its parent hides the
+    # other ones.
     settings <- paste0(native, "=pack")
     sub <- unlist(lapply(tracks, function(x) x$tracks[-1]))
     if (length(sub)) {
-        settings <- c(settings, "tads=show", paste0(sub, "_sel=1"))
+        parent <- unlist(lapply(tracks, function(x) {
+            if (length(x$tracks) > 1) x$tracks[1]
+        }))
+        settings <- c(settings, "tads=show",
+            paste0(unique(parent), "_hideKids=1"), paste0(sub, "_sel=1"))
     }
     url <- paste0(url, "&", paste(settings, collapse = "&"))
     if (!is.null(highlight)) {
@@ -42,7 +47,11 @@ ucscLink <- function(regions, genome, highlight = NULL, tracks = list()) {
             span(highlight), "#fff3b0")))
     }
     custom <- unlist(lapply(tracks, `[[`, "custom"))
-    if (!length(custom)) return(paste0(url, "&hideTracks=1"))
+    if (!length(custom)) {
+        # "tads" also opens other TAD tracks that are on by default.
+        return(paste0(url, if (length(sub)) "&tads_hideKids=1",
+            "&hideTracks=1"))
+    }
     # "hideTracks=1" also hides the custom tracks loaded by the same link.
     # "browser" lines are applied before these tracks are added.
     top <- unique(c("knownGene", unlist(lapply(tracks, function(x) {

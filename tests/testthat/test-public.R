@@ -21,7 +21,8 @@ test_that("UCSC links hold the region and the public tracks", {
         list(tracks = c("tadsEncode", "tadsEncode_X")),
         list(custom = "track name=\"a b\" bigDataUrl=https://e.org/x.bigBed")))
     expect_match(u, "db=hg38&position=chr1%3A100000-2000000", fixed = TRUE)
-    expect_match(u, "&tadsEncode_X=pack&tads=show&tadsEncode_X_sel=1",
+    expect_match(u, paste0("&tadsEncode_X=pack&tads=show",
+        "&tadsEncode_hideKids=1&tadsEncode_X_sel=1"),
         fixed = TRUE)
     expect_match(u, "highlight=hg38.chr1%3A100000-2000000%23fff3b0",
         fixed = TRUE)
@@ -32,6 +33,8 @@ test_that("UCSC links hold the region and the public tracks", {
         "browser pack tadsEncode",
         "track name=\"a b\" bigDataUrl=https://e.org/x.bigBed"))
     expect_match(ucscLink(r, "hg38"), "&hideTracks=1", fixed = TRUE)
+    expect_match(ucscLink(r, "hg38", tracks = list(list(tracks = c("a", "a_b")))),
+        "&tads_hideKids=1&hideTracks=1", fixed = TRUE)
 })
 
 test_that("the report escapes names and links every row", {
