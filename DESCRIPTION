@@ -1,7 +1,7 @@
 Package: TADGenePeak
 Title: Link Genes and ChIP-seq or ATAC-seq Peaks Within the Same TAD
 Version: 0.99.0
-Authors@R: person("Leslie", "Lebon", role = c("aut", "cre"),
+Authors@R: person("Leslie", "Cohen", role = c("aut", "cre"),
     email = "LeslieLebon@users.noreply.github.com")
 Description: Links genes and regulatory regions (ChIP-seq peaks, ATAC-seq
     peaks or differentially accessible regions) that fall in the same

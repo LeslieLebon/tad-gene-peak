@@ -22,7 +22,7 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Leslie Lebon \email{LeslieLebon@users.noreply.github.com}
+\strong{Maintainer}: Leslie Cohen \email{LeslieLebon@users.noreply.github.com}
 
 }
 \keyword{internal}
