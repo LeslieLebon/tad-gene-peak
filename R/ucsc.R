@@ -154,7 +154,7 @@ own_tracks <- function(own, region, names = track_names(NULL), maxGenes = 20L,
                 "\" visibility=dense color=0,110,50"),
                 paste(chrom(x$chr), num(x$start - 1), num(x$end)))
         }
-        if (length(signal)) text <- c(text, signal[i])
+        if (length(signal) && nzchar(signal[i])) text <- c(text, signal[i])
         paste(text, collapse = "\n")
     }, "")
 }

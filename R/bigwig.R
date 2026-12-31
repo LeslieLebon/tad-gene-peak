@@ -124,13 +124,18 @@ read_block <- function(bw, offset, size, zoom) {
     cbind(start, end, value)
 }
 
-# Maximum signal in `bins` bins of a region (1-based); `NA` where there is none.
-bigwig_max <- function(bw, chr, start, end, bins) {
-    out <- rep(NA_real_, bins)
+# Id of a chromosome in the file, with or without "chr"; `NA` if absent.
+bigwig_chrom <- function(bw, chr) {
     names <- c(chr, sub("^chr", "", chr), paste0("chr", chr),
         if (chr %in% c("chrM", "M")) "MT")
     id <- bw$chroms$id[match(names, bw$chroms$chr)]
-    id <- id[!is.na(id)][1]
+    id[!is.na(id)][1]
+}
+
+# Maximum signal in `bins` bins of a region (1-based); `NA` where there is none.
+bigwig_max <- function(bw, chr, start, end, bins) {
+    out <- rep(NA_real_, bins)
+    id <- bigwig_chrom(bw, chr)
     if (is.na(id)) return(out)
     step <- (end - start + 1) / bins
     level <- which(bw$levels$size <= step / 4) # summaries finer than the bins
@@ -200,7 +205,9 @@ signal_tracks <- function(signal, region, bins) {
         # Whole steps, as UCSC wants.
         step <- max(1, ceiling((region$end[i] - region$start[i] + 1) / bins))
         n <- ceiling((region$end[i] - region$start[i] + 1) / step)
-        text <- vapply(seq_along(bws), function(k) {
+        # No flat track for a chromosome that the file does not hold.
+        has <- vapply(bws, function(bw) !is.na(bigwig_chrom(bw, chr)), NA)
+        text <- vapply(which(has), function(k) {
             x <- bigwig_max(bws[[k]], chr, region$start[i],
                 region$start[i] + n * step - 1, n)
             x[is.na(x)] <- 0

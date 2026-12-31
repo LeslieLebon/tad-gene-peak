@@ -176,6 +176,11 @@ test_that("bigWig files are read, checked and shown on request", {
         c(1, 7.5, NA, NA, NA, 3))
     expect_true(all(is.na(TADGenePeak:::bigwig_max(bw, "chr2", 1, 6000, 6))))
     close(bw$con)
+    region <- data.frame(chr = c("chr1", "chr2"), start = 1, end = 6000)
+    tracks <- TADGenePeak:::signal_tracks(
+        TADGenePeak:::check_signal(f, "hg38"), region, 6)
+    expect_match(tracks[1], "\n7.5\n", fixed = TRUE)
+    expect_equal(tracks[2], "")
     expect_error(TADGenePeak:::check_signal(f, "hg19"), "but on hg38")
     link <- function(...) {
         res <- run("dar.csv", genome = "hg38", ...)
